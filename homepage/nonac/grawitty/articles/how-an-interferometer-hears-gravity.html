@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How an interferometer hears gravity | GRA-WITTY</title>
+  <meta name="description" content="A laser interferometer turns a fractional change in length of about one part in 10^21 into a signal we can record; here is what it measures and what comes out.">
+  <!-- gw:meta slug="how-an-interferometer-hears-gravity" title="How an interferometer hears gravity" dek="A laser interferometer turns a fractional change in length of about one part in 10^21 into a signal we can record; here is what it measures and what comes out." topic="Gravitational waves" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Gravitational waves &middot; 7 min read</span>
+    <h1>How an interferometer hears gravity</h1>
+    <p class="dek">A laser interferometer turns a fractional change in length of about one part in 10^21 into a signal we can record; here is what it measures and what comes out.</p>
+  </header>
+
+  <p>When a gravitational wave passes through a region of space, distances there change by a tiny, rhythmic amount. Nothing is pushed or pulled in the everyday sense: the stretch is in the geometry itself. A laser interferometer is a device built to notice that change. This article explains what it measures, what comes out of it, and why the direction of the source matters.</p>
+
+  <h2>Strain: a fractional change in length</h2>
+  <p>The natural measure of a gravitational wave is <em>strain</em>, written \(h\). It is the fractional change in a length \(L\) caused by the wave:</p>
+  \[ \frac{\Delta L}{L} \sim h . \]
+  <p>Because strain is a ratio, it has no units. For the mergers detected so far, \(h\) is of order \(10^{-21}\) at the detector. For a 4 km arm, a strain of \(10^{-21}\) means a length change of about \(4\times10^{-18}\) m, which is a small fraction of the width of a proton. It sounds hopeless, and it is the reason the instruments are as large and as carefully built as they are.</p>
+
+  <h2>Two arms, one laser</h2>
+  <p>A gravitational wave that travels straight down onto the detector stretches space along one horizontal direction while squeezing it along the perpendicular one, and then swaps over, many times a second. That pattern suggests a clever layout: use two perpendicular arms and compare them.</p>
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-label="Simplified layout of a laser interferometer: laser, beam splitter, two perpendicular arms with mirrors, and a photodetector.">
+<rect width="640" height="330" rx="12" fill="#1d1030"/>
+<line x1="150" y1="200" x2="560" y2="200" stroke="#b88cff" stroke-width="3"/>
+<line x1="230" y1="200" x2="230" y2="45" stroke="#6fd3ff" stroke-width="3"/>
+<line x1="60" y1="200" x2="230" y2="200" stroke="#ff8fa3" stroke-width="3"/>
+<line x1="230" y1="200" x2="230" y2="290" stroke="#ece8f4" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="212" y="182" width="36" height="36" fill="#3a2a55" stroke="#ece8f4" transform="rotate(-45 230 200)"/>
+<rect x="556" y="180" width="8" height="40" fill="#ece8f4"/>
+<rect x="208" y="38" width="44" height="8" fill="#ece8f4"/>
+<rect x="224" y="288" width="12" height="20" fill="#6fd3ff"/>
+<rect x="40" y="184" width="20" height="32" rx="4" fill="#ff8fa3"/>
+<text x="20" y="236" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">laser</text>
+<text x="250" y="170" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">beam splitter</text>
+<text x="330" y="226" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">arm 1 (about 4 km in LIGO)</text>
+<text x="244" y="82" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">arm 2 (perpendicular)</text>
+<text x="196" y="22" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">end mirror</text>
+<text x="500" y="244" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">end mirror</text>
+<text x="246" y="306" font-size="12" font-family="Montserrat,sans-serif" fill="#ece8f4">photodetector (dark port)</text>
+</svg>
+    <figcaption>Simplified layout of a laser interferometer. Light from the laser is split in two, travels down two perpendicular arms, reflects from mirrors at the far ends and recombines at the beam splitter. The detector watches the recombined light. Real instruments add many refinements (such as mirrors that make the light travel back and forth many times), which are left out here.</figcaption>
+  </figure>
+  <p>The laser beam meets a beam splitter, which sends half of the light down each arm. The beams reflect from mirrors at the ends and return to be recombined. The arms are set up so that, with no wave present, the two returning beams cancel almost exactly at the output and the photodetector sees darkness. When a wave arrives, one arm becomes slightly longer and the other slightly shorter. The beams are now a tiny bit out of step, the cancellation is no longer perfect, and some light reaches the detector. The brightness of that light tracks the difference in arm lengths.</p>
+  <p>Comparing two arms is more than a convenience. Many disturbances, such as small fluctuations in the laser's brightness, affect both arms alike and drop out of the difference. A gravitational wave, which changes the two arms in opposite ways, stays in.</p>
+
+  <h2>From a tensor to a single number</h2>
+  <p>A gravitational wave is described at each point by a collection of numbers \(h_{ij}(t)\), a <em>tensor</em>: roughly, a table that says how lengths change along each pair of directions. A detector does not return a table, though. It returns one number at each moment. In the notation used in the course, the detector selects the combination it is sensitive to with its own table, the detector tensor \(D^{ij}\):</p>
+  \[ h(t) = D^{ij}\, h_{ij}(t). \]
+  <p>For an interferometer with perpendicular arms, \(D^{ij}\) encodes "the difference between the two arm directions". For an old-fashioned resonant bar, which responds along a single axis, the same formula reduces to picking out one entry, \(h(t) = h_{11}(t)\). The repeated index just means "multiply matching entries and add them up".</p>
+
+  <h2>Two polarisations and the antenna pattern</h2>
+  <p>A gravitational wave has two independent ways of stretching and squeezing space, called the plus (\(+\)) and cross (\(\times\)) polarisations. Writing the wave in terms of them, the detector output becomes</p>
+  \[ h(t) = F_+(\theta,\phi,\psi)\, h_+(t) + F_\times(\theta,\phi,\psi)\, h_\times(t). \]
+  <p>The numbers \(F_+\) and \(F_\times\) are the <em>antenna pattern functions</em>. They depend on where the source is on the sky, given by the angles \(\theta\) and \(\phi\) measured relative to the detector's arms, and on the polarisation angle \(\psi\), which says how the wave's stretching axes are rotated about the direction of travel. In effect they say how well the detector is "pointing" at the source. For arms along the \(x\) and \(y\) axes the standard result is</p>
+  \[ F_+ = \tfrac12(1+\cos^2\theta)\cos2\phi\cos2\psi - \cos\theta\,\sin2\phi\,\sin2\psi, \]
+  \[ F_\times = \tfrac12(1+\cos^2\theta)\cos2\phi\sin2\psi + \cos\theta\,\sin2\phi\,\cos2\psi. \]
+  <p>Two features follow. A source directly overhead or underneath (\(\theta = 0\) or \(\pi\)) gives a strong response. A source in the plane of the arms, halfway between them (\(\theta=90^\circ\), \(\phi=45^\circ\)), gives \(F_+ = F_\times = 0\): the detector is blind in that direction. Also, rotating \(\psi\) only mixes \(h_+\) and \(h_\times\) into each other. The total response does not change if you describe the same wave with a different choice of axes, which is a useful check on the algebra.</p>
+  <div class="callout"><p>This is why one detector alone cannot say where a signal came from. A weak output could mean a faint source, or a loud one in a direction where the antenna pattern is small. Several detectors at different places and orientations remove that ambiguity.</p></div>
+
+  <h2>What the output really is: transfer function and noise</h2>
+  <p>The wave strain \(h(t)\) is not exactly what the electronics record. The mirrors, suspensions and control systems respond differently at different frequencies. The usual way to express this is in the frequency domain, where a Fourier transform splits a signal into its sine-wave components. For a linear system, each frequency is simply multiplied by a complex number that depends on frequency, the <em>transfer function</em> \(T(f)\):</p>
+  \[ \tilde h_{\rm out}(f) = T(f)\,\tilde h(f). \]
+  <p>The tilde marks the Fourier transform. The recorded output is also contaminated by noise, so in the time domain</p>
+  \[ s_{\rm out}(t) = h_{\rm out}(t) + n_{\rm out}(t). \]
+  <p>Analysts then undo the known response and refer everything back to the input, writing the noise as \(\tilde n(f) = T^{-1}(f)\,\tilde n_{\rm out}(f)\). The result is a clean statement of the data problem:</p>
+  \[ s(t) = h(t) + n(t). \]
+  <p>Here \(h(t)\) is the faint wave we hope is present and \(n(t)\) is noise. From this point on, the detector's inner workings are summarised by one question: how loud is the noise at each frequency compared with the signal? The article on matched filtering picks up from here, and a companion article describes the signal shapes themselves.</p>
+
+  <h2>Key points</h2>
+  <ul>
+    <li>Strain \(h = \Delta L / L\) is a fractional length change, of order \(10^{-21}\) for detected signals.</li>
+    <li>An interferometer turns the difference in two arm lengths into a change in light at the output.</li>
+    <li>The output is a single number per instant, \(h = F_+ h_+ + F_\times h_\times\), weighted by the sky position and polarisation.</li>
+    <li>The transfer function \(T(f)\) links the true strain to what is recorded, and noise is added on top: \(s = h + n\).</li>
+  </ul>
+
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>
