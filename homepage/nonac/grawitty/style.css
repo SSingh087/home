@@ -103,6 +103,12 @@ p { margin: 0 0 1em; font-size: clamp(1rem, 1.5vw, 1.1rem); }
 .team .card h3 a { border: 0; color: inherit; }
 .team .card h3 a:hover { color: var(--accent-2); }
 
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 0 0 18px 18px; font-size: 0.97rem; }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.timeline time, .paper-list time { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
+.timeline b { color: #fff; }
+
 .paper-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .paper-list li { padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; font-size: 0.95rem; }
 .paper-list em { color: var(--muted); font-style: normal; display: block; font-size: 0.85rem; }
