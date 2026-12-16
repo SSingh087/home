@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overtones of a Merger | GRA-WITTY</title>
+  <meta name="description" content="Beyond the main note: how the higher harmonics of a gravitational-wave signal sharpen measurements and can reveal a merger earlier.">
+  <!-- gw:meta slug="overtones-of-a-merger" title="Overtones of a Merger" dek="Beyond the main note: how the higher harmonics of a gravitational-wave signal sharpen measurements and can reveal a merger earlier." topic="Gravitational waves" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Gravitational waves &middot; 7 min read</span>
+    <h1>Overtones of a Merger</h1>
+    <p class="dek">Beyond the main note: how the higher harmonics of a gravitational-wave signal sharpen measurements and can reveal a merger earlier.</p>
+  </header>
+
+  <p>A struck bell does not ring at one pure pitch. Alongside the main note you hear fainter, higher tones, the overtones, and together they give the bell its character. Merging black holes are similar. The loudest part of their gravitational-wave signal is a single dominant note, but fainter higher harmonics ride along with it, and they carry information the main note cannot.</p>
+
+  <h2>The dominant note and its companions</h2>
+  <p>As two black holes orbit each other, they churn spacetime and radiate gravitational waves. For a simple, nearly circular orbit, most of the power comes out at twice the orbital frequency. This is the <strong>dominant mode</strong>, the one that detector searches have mostly relied on.</p>
+  <p>The orbiting pair is not perfectly symmetric, though, especially when the two black holes have different masses. That asymmetry sends out radiation at other multiples of the orbital frequency. Writing the orbital frequency as \(f_{\mathrm{orb}}\), the dominant mode sits near \(2 f_{\mathrm{orb}}\), and <strong>higher harmonics</strong> appear near \(3 f_{\mathrm{orb}}\), \(4 f_{\mathrm{orb}}\), and so on. In the technical language of waveform models these are called <em>higher-order modes</em>.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 240" role="img" aria-label="A frequency spectrum with a tall dominant peak at twice the orbital frequency and shorter peaks at three and four times" style="width:100%;height:auto;max-width:640px">
+      <line x1="50" y1="200" x2="610" y2="200" stroke="#9a96b0" stroke-width="1.5"/>
+      <line x1="50" y1="200" x2="50" y2="25" stroke="#9a96b0" stroke-width="1.5"/>
+      <rect x="190" y="40" width="30" height="160" fill="#8fb4dc"/>
+      <rect x="320" y="140" width="30" height="60" fill="#e8a862"/>
+      <rect x="450" y="175" width="30" height="25" fill="#6fc08a"/>
+      <text x="205" y="222" text-anchor="middle" font-size="13" fill="#d6d2e6">2 f_orb</text>
+      <text x="335" y="222" text-anchor="middle" font-size="13" fill="#d6d2e6">3 f_orb</text>
+      <text x="465" y="222" text-anchor="middle" font-size="13" fill="#d6d2e6">4 f_orb</text>
+      <text x="205" y="32" text-anchor="middle" font-size="13" fill="#d6d2e6">dominant</text>
+      <text x="335" y="132" text-anchor="middle" font-size="13" fill="#d6d2e6">harmonic</text>
+      <text x="465" y="167" text-anchor="middle" font-size="13" fill="#d6d2e6">harmonic</text>
+      <text x="16" y="112" font-size="13" fill="#d6d2e6" transform="rotate(-90 16 112)" text-anchor="middle">relative strength</text>
+    </svg>
+    <figcaption>A schematic, not measured data. The dominant mode is strongest, and higher harmonics are weaker but present. How weak they are depends on the masses and on the viewing angle.</figcaption>
+  </figure>
+
+  <h2>Why extra notes sharpen a measurement</h2>
+  <p>Imagine trying to judge the size of a distant object from a single photograph taken head-on. Now add a second photograph from another angle. Even a dim second view can remove ambiguities that the first could not.</p>
+  <p>Higher harmonics play that role. The relative strength of each harmonic depends on the geometry of the system, in particular the <strong>inclination</strong>, the angle between our line of sight and the orbit's axis. With only the dominant mode, inclination and distance are partly degenerate: a nearby, tilted source and a faraway, face-on one can look alike, because both change the overall loudness. Because the harmonics respond to inclination differently from the dominant mode, they help break that degeneracy.</p>
+  <p>The same logic helps with other properties. Harmonics also depend on the mass ratio and on the black-hole spins, so including them can tighten measurements of masses, spins, inclination and distance. These are the quantities that population studies, like those described in our article on <em>counting black holes</em>, ultimately rely on.</p>
+
+  <div class="callout">
+    <p><strong>A key idea.</strong> A model that includes higher modes does not just add more signal. It adds more <em>distinct</em> dependence on the source's properties, and that is what constrains them.</p>
+  </div>
+
+  <h2>Hearing a merger earlier</h2>
+  <p>There is a second benefit, and it concerns timing. Higher harmonics sit at higher frequencies than the dominant mode at the same moment in the inspiral. A detector has a limited frequency band, and its sensitivity varies across it. Signals enter the band, sweep upward in frequency, and then merge. Because a harmonic at \(3 f_{\mathrm{orb}}\) is at a higher frequency than the dominant mode at the same instant, it can carry useful signal into the detector's sensitive band while the dominant mode is still below it. For heavy systems, whose signals are short and sit mostly at low frequencies, this extra reach can be the difference between catching the inspiral and missing it.</p>
+  <p>So by looking for a signal using more than one mode, we may be able to recognise it sooner, before the final merger. In principle this supports <strong>pre-merger detection</strong>: issuing an alert while the black holes (or neutron stars) are still spiralling in. That matters for multi-messenger astronomy. If a merger involves matter, light or other particles may be released around the time of the merger, and an early alert gives telescopes time to point in the right direction.</p>
+  <p>Work in this area, including a study on pre-merger detection carried out within the PyCBC community, explores how much of an advantage this really is. The size of the gain depends on the masses, the inclination and the detector, and it is an open question to be tested case by case, not a guarantee.</p>
+
+  <h2>A small but important correction</h2>
+  <p>The term &ldquo;overtone&rdquo; has a second, related meaning. After two black holes merge, the new single black hole &ldquo;rings down&rdquo; like a struck bell, with a set of damped tones, which physicists call quasi-normal modes, and the fainter ones are literally called overtones. The harmonics described above belong to the earlier inspiral and merger stages, whereas ringdown overtones come afterwards. Both are ways in which a signal contains more than one note, and both reward careful modelling. In this article, the title is meant in the loose sense of a merger&rsquo;s many tones.</p>
+
+  <h2>The cost of listening to more notes</h2>
+  <p>There is a price. Including higher modes makes the analysis more complicated and more expensive: the waveform models are larger, and the search has to explore more possibilities. Developers have built tools that allow mode-by-mode information to be recovered during parameter estimation. In PyCBC, for instance, there is a recovery model for that purpose. Weighing a modest gain in precision against extra computation is a constant theme in the field.</p>
+
+  <h2>Why the viewing angle matters so much</h2>
+  <p>It is worth pausing on inclination, because it explains why harmonics are not equally visible in every system. Seen face-on, the orbit looks like a circle, and the dominant mode is overwhelmingly strongest. Seen edge-on, the pattern of radiation changes and the higher harmonics can become a larger share of the total. So the very same pair of black holes would sound different from different directions, and the mix of notes is itself a clue to the direction.</p>
+
+  <h2>The takeaway</h2>
+  <p>Gravitational-wave astronomy began by hearing the main note. The next stage is learning to hear the overtones, the quieter structure that tells us how a system is oriented, how heavy its parts are, and sometimes that it is about to merge. As detectors improve, and when new ones such as LISA join in, paying attention to the faint notes will matter more and more.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

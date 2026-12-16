@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When Gravitational Waves Get Lensed | GRA-WITTY</title>
+  <meta name="description" content="What happens when a ripple in spacetime passes a massive object, and how that could help us test the nature of dark matter.">
+  <!-- gw:meta slug="when-gravitational-waves-get-lensed" title="When Gravitational Waves Get Lensed" dek="What happens when a ripple in spacetime passes a massive object, and how that could help us test the nature of dark matter." topic="Gravitational waves" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Gravitational waves &middot; 7 min read</span>
+    <h1>When Gravitational Waves Get Lensed</h1>
+    <p class="dek">What happens when a ripple in spacetime passes a massive object, and how that could help us test the nature of dark matter.</p>
+  </header>
+
+  <p>Light bends when it passes near something massive. This is gravitational lensing, and astronomers have used it for a century to weigh galaxies and magnify distant objects. Gravitational waves bend too. Because they are ripples in spacetime itself, they follow the same curved paths as light, which means a gravitational-wave signal can also be lensed. Its study opens a new way to ask what the Universe is made of, including its dark matter.</p>
+
+  <h2>What lensing does to a wave</h2>
+  <p>Picture a ripple on a pond passing around a rock. Some of it goes left, some right, and the pieces can later overlap. A massive object does something similar to a wave travelling through space. Depending on the setup, lensing can:</p>
+  <ul>
+    <li><strong>Magnify</strong> the signal, making it louder than it would otherwise be and so hiding the true distance to the source.</li>
+    <li><strong>Split</strong> it into several copies that arrive at slightly different times, like echoes.</li>
+    <li><strong>Imprint patterns</strong> on the waveform, because different parts of the wave interfere with each other.</li>
+  </ul>
+  <p>Whether the pattern is a clean echo or a subtle wobble depends on a comparison between two lengths: the wavelength of the gravitational wave and the size of the region the lens affects.</p>
+
+  <h2>When waves are long, they behave like waves</h2>
+  <p>For light, wavelengths are tiny compared with any galaxy, so we can treat light as rays travelling along paths. This is called the <em>geometric optics</em> limit. Gravitational waves from the detectors we use can have wavelengths of hundreds or thousands of kilometres, and for space-based observatories like LISA they are far longer still. When the wavelength is comparable to the size of the lens, the ray picture breaks down and <strong>wave optics</strong> takes over: the wave diffracts and interferes, just as water waves do around a small obstacle.</p>
+  <p>In this regime the lensed signal can be written as the original signal multiplied by a frequency-dependent <em>amplification factor</em>:</p>
+  \[ \tilde h_{\mathrm{lensed}}(f) \;=\; F(f)\, \tilde h(f) \]
+  <p>Here \(\tilde h(f)\) is the signal as it would be without a lens, and \(F(f)\) encodes everything the lens does. For a lens of the right size, \(F(f)\) oscillates with frequency, which shows up as a ripple pattern in the measured signal.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 260" role="img" aria-label="Left: a wave passing a lens and splitting into two paths. Right: an amplification factor that oscillates with frequency." style="width:100%;height:auto;max-width:640px">
+      <g fill="none" stroke-width="2.5">
+        <path d="M20 130 L120 130" stroke="#8fb4dc"/>
+        <path d="M120 130 Q180 60 240 40 L300 40" stroke="#8fb4dc" stroke-dasharray="6 4"/>
+        <path d="M120 130 Q180 200 240 220 L300 220" stroke="#8fb4dc" stroke-dasharray="6 4"/>
+      </g>
+      <circle cx="160" cy="130" r="22" fill="#e8a862" opacity="0.8"/>
+      <text x="160" y="170" text-anchor="middle" font-size="13" fill="#d6d2e6">lens</text>
+      <text x="20" y="118" font-size="13" fill="#d6d2e6">source wave</text>
+      <text x="215" y="30" font-size="13" fill="#d6d2e6">path A</text>
+      <text x="215" y="244" font-size="13" fill="#d6d2e6">path B</text>
+      <line x1="350" y1="230" x2="620" y2="230" stroke="#9a96b0" stroke-width="1.5"/>
+      <line x1="350" y1="230" x2="350" y2="30" stroke="#9a96b0" stroke-width="1.5"/>
+      <line x1="350" y1="130" x2="620" y2="130" stroke="#9a96b0" stroke-width="1" stroke-dasharray="3 4" opacity="0.5"/>
+      <path d="M350 130 C370 110 380 150 400 120 C420 85 430 170 455 115 C480 70 490 175 515 120 C540 80 555 160 575 124 C590 105 605 135 620 130" fill="none" stroke="#6fc08a" stroke-width="3"/>
+      <text x="485" y="252" text-anchor="middle" font-size="13" fill="#d6d2e6">frequency &rarr;</text>
+      <text x="360" y="46" font-size="13" fill="#d6d2e6">|F(f)|, amplification</text>
+      <text x="625" y="134" font-size="11" fill="#d6d2e6" opacity="0.7"></text>
+    </svg>
+    <figcaption>A schematic. Left: a lens offers a wave more than one route. Right: when the routes interfere, the amplification oscillates with frequency, leaving a fingerprint on the signal. Not to scale.</figcaption>
+  </figure>
+
+  <h2>Enter fuzzy dark matter</h2>
+  <p>Most of the matter in the Universe is dark: it exerts gravity but does not emit light. The leading idea is that it consists of heavy, slow particles. An intriguing alternative is <strong>fuzzy dark matter</strong> (FDM), in which the particles are extraordinarily light. According to quantum mechanics, a lighter particle has a longer de Broglie wavelength, a measure of how spread out it is. For FDM particles this wavelength can be as large as a galaxy's core, so the dark matter behaves less like a swarm of dust and more like a single, giant wave.</p>
+  <p>That wave is not smooth. It interferes with itself, producing a grainy, fluctuating pattern of dense and thin regions, sometimes described as granules. These fluctuations can be probed through their gravity, and gravitational lensing is one way to do so.</p>
+
+  <div class="callout">
+    <p><strong>Why gravitational waves help.</strong> The scale of the FDM granules can be comparable to the wavelength of low-frequency gravitational waves. A wave and a lens of similar size interact strongly, so the right observatory could in principle be sensitive to features that other probes struggle to resolve.</p>
+  </div>
+
+  <h2>Why LISA</h2>
+  <p>LISA, the planned space-based gravitational-wave observatory, will detect waves at frequencies far lower than ground detectors. Those long wavelengths are well matched to the structures that fuzzy dark matter could form in galaxies. One line of research, including the paper <em>Gravitational wave lensing: probing Fuzzy Dark Matter with LISA</em> (JCAP, 2025), explores how the parameter space of lensed signals, with FDM as the lens, would look to such a detector. We will not quote its numbers here. The central idea is that if a signal passes through a fuzzy dark matter halo, the resulting amplification pattern carries information about the particle's properties.</p>
+
+  <h2>The practical side: simulating lensed signals</h2>
+  <p>To look for lensing, researchers need accurate predictions of what a lensed signal should look like. That calls for software that takes an ordinary waveform model and applies the lens's amplification factor. Open-source tools such as <em>lensGW</em>, which works with the PyCBC analysis toolkit, and the public library GLoW are built for this purpose. Having shared, tested code means that results can be reproduced and compared between groups.</p>
+
+  <h2>Reading the fingerprint</h2>
+  <p>A detected signal never arrives with a label saying it was lensed. Researchers compare the data against two competing descriptions, one with no lens and one with a lens, and ask which explains the signal better, while allowing for ordinary noise. A mismatch between the two would be small and subtle, so the analysis needs accurate templates and a clear idea of the other effects that can mimic lensing, such as noise glitches or unusual source properties. Being honest about these look-alikes is a large part of the work.</p>
+
+  <h2>What we do not know yet</h2>
+  <p>No gravitational-wave signal has been firmly established as lensed so far, and fuzzy dark matter remains a hypothesis, not a finding. The value of this research lies in preparation: working out in advance what a lensed signal would look like and which questions it could answer, so that when data arrive, whether they show lensing or not, we are ready to read them. A confirmed detection would be a new kind of lens test. A non-detection would still tell us something, by ruling out some versions of the dark-matter story.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

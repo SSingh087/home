@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting the Black Holes | GRA-WITTY</title>
+  <meta name="description" content="How scientists learn about an entire population of black holes from a limited, biased list of gravitational-wave detections.">
+  <!-- gw:meta slug="counting-the-black-holes" title="Counting the Black Holes" dek="How scientists learn about an entire population of black holes from a limited, biased list of gravitational-wave detections." topic="Statistics" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Statistics &middot; 7 min read</span>
+    <h1>Counting the Black Holes</h1>
+    <p class="dek">How scientists learn about an entire population of black holes from a limited, biased list of gravitational-wave detections.</p>
+  </header>
+
+  <p>Every gravitational-wave detection is a small story about one event: two black holes, far away, spiralling together and merging. But the real prize is not any single story. It is what hundreds or thousands of them say about the Universe. Where do black holes come from? How heavy do they get? Do they form in isolation or in crowded star clusters? Answering questions like these means moving from the individual to the population.</p>
+
+  <h2>From one event to a census</h2>
+  <p>Think of a demographer. A single person's height tells you almost nothing about a country, but the heights of ten thousand people let you describe the typical height, the spread, and perhaps the presence of two distinct groups. Astronomers do the same with black holes. Each detection gives a measurement of properties such as mass and spin. Collect enough of them and you can ask how those properties are <em>distributed</em> across the whole population of merging black holes, including those we never saw.</p>
+  <p>That last clause matters. The goal is not to describe the catalogue we happen to have. It is to learn about the underlying population that produced it.</p>
+
+  <h2>Why the catalogue is a biased sample</h2>
+  <p>Detectors are not equally sensitive to everything. A heavier merger produces a louder signal and can be heard from further away than a lighter one. So, all else equal, the loud, massive systems are over-represented in any list of detections. Astronomers call this a <strong>selection effect</strong>.</p>
+  <p>A familiar analogy is fishing with a net whose holes are a fixed size. If you catch only large fish, you cannot conclude that the lake contains no small ones. You have to account for what the net can and cannot catch.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 280" role="img" aria-label="A wide true population of masses, a detectability curve, and the narrower, shifted distribution of what is actually observed" style="width:100%;height:auto;max-width:640px">
+      <rect width="640" height="280" fill="none"/>
+      <line x1="50" y1="230" x2="610" y2="230" stroke="#9a96b0" stroke-width="1.5"/>
+      <line x1="50" y1="230" x2="50" y2="30" stroke="#9a96b0" stroke-width="1.5"/>
+      <path d="M50 228 C110 120 150 70 200 70 C270 70 300 150 360 190 C420 220 500 226 610 228" fill="none" stroke="#8fb4dc" stroke-width="3"/>
+      <path d="M50 229 C200 228 260 215 320 150 C380 80 430 60 470 60 C530 60 580 120 610 150" fill="none" stroke="#e8a862" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <path d="M50 229 C150 228 260 224 340 170 C400 110 440 105 480 140 C520 175 560 215 610 228" fill="none" stroke="#6fc08a" stroke-width="3"/>
+      <text x="330" y="262" text-anchor="middle" font-size="14" fill="#d6d2e6">black-hole mass &rarr;</text>
+      <text x="16" y="130" font-size="14" fill="#d6d2e6" transform="rotate(-90 16 130)" text-anchor="middle">how common</text>
+      <text x="120" y="50" font-size="13" fill="#8fb4dc">true population</text>
+      <text x="470" y="46" font-size="13" fill="#e8a862">detectability</text>
+      <text x="440" y="92" text-anchor="middle" font-size="13" fill="#6fc08a">what we observe</text>
+    </svg>
+    <figcaption>A schematic, not real data. Low-mass systems are common (blue) but hard to detect (dashed orange), so the observed catalogue (green) is shifted towards heavier systems than the true population.</figcaption>
+  </figure>
+
+  <h2>Hierarchical inference in plain terms</h2>
+  <p>The standard tool for this job is <strong>hierarchical Bayesian inference</strong>. The name sounds heavy, but the structure is two levels of questions:</p>
+  <ul>
+    <li><strong>Lower level:</strong> for each detected event, what are its mass, spin and distance, given the measured signal? Every answer carries uncertainty.</li>
+    <li><strong>Upper level:</strong> what <em>population</em> parameters, such as the typical mass or the steepness of the mass distribution, are consistent with all of those uncertain events taken together?</li>
+  </ul>
+  <p>Crucially, the upper level does not treat each event's best-guess value as exact. It carries each event's full uncertainty forward, so noisy measurements count for less and sharp ones for more.</p>
+  <p>In simplified form, the probability of the population parameters \(\Lambda\) given the data \(d\) from \(N\) detections looks like this:</p>
+  \[ p(\Lambda \mid d) \;\propto\; p(\Lambda)\, \prod_{i=1}^{N} \frac{\int p(d_i \mid \theta)\, p(\theta \mid \Lambda)\, d\theta}{\alpha(\Lambda)} \]
+  <p>Here \(\theta\) stands for the properties of one event, \(p(\theta \mid \Lambda)\) is the population model, and \(p(\Lambda)\) is what we believed beforehand. The denominator \(\alpha(\Lambda)\) is the selection correction: the fraction of events a population with parameters \(\Lambda\) would actually be detectable. Dividing by it is how we avoid mistaking the net for the lake.</p>
+
+  <div class="callout">
+    <p><strong>Why the correction is hard.</strong> Computing \(\alpha(\Lambda)\) means simulating how often a hypothetical population would produce detectable signals, and that must be repeated for every candidate population. For realistic signals this is expensive, which is why speeding it up, for example with machine learning, is an active area of research.</p>
+  </div>
+
+  <h2>Looking ahead: populations seen by LISA</h2>
+  <p>Ground-based detectors such as LIGO and Virgo hear stellar-mass black holes. The planned space mission <strong>LISA</strong> (the Laser Interferometer Space Antenna) will listen at much lower frequencies, to systems involving <em>massive</em> black holes, millions of times the mass of the Sun, sitting at the centres of galaxies.</p>
+  <p>One especially rich source is the <strong>extreme mass-ratio inspiral</strong>, or EMRI. Here a small compact object, such as a stellar-mass black hole, slowly spirals into a massive black hole, completing many thousands of orbits before it plunges in. All those orbits trace out the geometry around the massive black hole, so a single EMRI can in principle yield very precise measurements of its properties.</p>
+  <p>LISA is expected to detect multiple EMRIs, which opens the door to population studies of massive black holes and of the compact objects in galactic nuclei. A recent paper, <em>Revealing massive black hole astrophysics: The potential of hierarchical inference with extreme mass-ratio inspiral observations</em> (arXiv:2601.15198), tests exactly this idea. The authors apply hierarchical inference to simulated EMRI catalogues, using several kinds of parametrised populations, including mixtures of sub-populations and cases where the assumed model is deliberately wrong. According to its abstract, population features with sharp edges can be tightly constrained, mixed populations can be separated with as few as roughly 20 detections, and the method keeps some sensitivity to key features even under model misspecification.</p>
+
+  <h2>Models can be wrong, and that is a feature to test</h2>
+  <p>Every population analysis rests on a model: a guess about what shape the distribution takes. If the guess is poor, the answer can be misleading. That is why researchers test their methods on simulated data where the truth is known, including deliberately flawed models, to learn where the method can be trusted and where it cannot. The aim is a realistic sense of both the power and the limits of the approach before real data arrive.</p>
+
+  <h2>The takeaway</h2>
+  <p>Counting black holes is not counting at all in the everyday sense. It is careful reasoning about uncertain measurements, about what our instruments miss, and about how to combine many imperfect clues into one coherent picture. Done well, it turns a list of cosmic collisions into a history of how black holes are born and grow.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>
