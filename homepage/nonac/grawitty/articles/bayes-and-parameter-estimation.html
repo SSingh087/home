@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayes&rsquo; Theorem and the Art of Estimating Parameters | GRA-WITTY</title>
+  <meta name="description" content="How a single line of algebra turns noisy measurements into a best estimate with an honest uncertainty, from a medical test to a gravitational-wave signal.">
+  <!-- gw:meta slug="bayes-and-parameter-estimation" title="Bayes&rsquo; Theorem and the Art of Estimating Parameters" dek="How a single line of algebra turns noisy measurements into a best estimate with an honest uncertainty, from a medical test to a gravitational-wave signal." topic="Statistics" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Statistics &middot; 7 min read</span>
+    <h1>Bayes&rsquo; Theorem and the Art of Estimating Parameters</h1>
+    <p class="dek">How a single line of algebra turns noisy measurements into a best estimate with an honest uncertainty, from a medical test to a gravitational-wave signal.</p>
+  </header>
+  <p>A physicist rarely wants the data for its own sake. The aim is to learn a <em>parameter</em>: the mass of a star, the strength of a signal, the slope of a line. The data are noisy, so the answer is never exact. Parameter estimation is the craft of going from messy numbers to a best value plus an honest statement of how uncertain it is. At its heart is a result found in the 1700s by Thomas Bayes.</p>
+
+<h2>From conditional probability to Bayes&rsquo; theorem</h2>
+<p>Recall that \(P(A\mid B)\) is the probability of \(A\) given that \(B\) has occurred. The probability that both happen can be built in either order:</p>
+\[ P(A\cap B)=P(A\mid B)\,P(B)=P(B\mid A)\,P(A). \]
+<p>Divide through by \(P(B)\) and you have Bayes&rsquo; theorem:</p>
+\[ P(A\mid B)=\frac{P(B\mid A)\,P(A)}{P(B)}. \]
+<p>It lets us swap the direction of a conditional probability. That matters because the two directions are often very different questions, and we usually know one but want the other.</p>
+
+<h2>A worked example with made-up numbers</h2>
+<p>Imagine a test for a rare condition. Suppose, purely as an illustration, that 1% of people have it, the test flags 95% of people who have it, and it wrongly flags 5% of those who do not. You test positive. How likely is it that you have the condition?</p>
+<p>Out of every 10,000 people, 100 have it and 95 of those test positive. Of the 9,900 who do not, 495 test positive. So 95 of the 590 positives are genuine:</p>
+\[ P(\text{condition}\mid\text{positive})=\frac{0.95\times0.01}{0.95\times0.01+0.05\times0.99}\approx 0.16. \]
+<p>Only about 16%, despite a "95% accurate" test. The rarity of the condition (the prior) matters as much as the test&rsquo;s accuracy (the likelihood). Ignoring the prior is one of the most common errors in reasoning about evidence.</p>
+
+<h2>Prior, likelihood, posterior</h2>
+<p>For parameter estimation we apply the same theorem with \(\theta\) for the unknown parameter and \(d\) for the data:</p>
+\[ p(\theta\mid d)=\frac{\mathcal{L}(d\mid\theta)\;p(\theta)}{p(d)}. \]
+<ul>
+<li>The <strong>prior</strong> \(p(\theta)\) encodes what is known before looking at the data, including hard limits such as "a mass cannot be negative".</li>
+<li>The <strong>likelihood</strong> \(\mathcal{L}(d\mid\theta)\) is the probability of seeing these data if the parameter had value \(\theta\). It comes from a model of the signal and of the noise.</li>
+<li>The <strong>posterior</strong> \(p(\theta\mid d)\) is the updated belief after the data.</li>
+<li>The denominator \(p(d)\) is a constant for fixed data. It only makes the posterior add up to one, so in practice the working rule is: <em>posterior is proportional to likelihood times prior</em>.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 460 190" role="img" aria-label="A broad prior curve, a narrower likelihood curve and a posterior curve lying between them.">
+<g fill="#ece8f4" font-family="Montserrat, sans-serif" font-size="12">
+<path d="M0.0,130.0 L7.7,130.0 L15.3,130.0 L23.0,130.0 L30.7,130.0 L38.3,130.0 L46.0,130.0 L53.7,130.0 L61.3,130.0 L69.0,130.0 L76.7,130.0 L84.3,130.0 L92.0,130.0 L99.7,130.0 L107.3,130.0 L115.0,129.9 L122.7,129.8 L130.3,129.6 L138.0,129.1 L145.7,128.4 L153.3,127.0 L161.0,124.9 L168.7,121.6 L176.3,116.8 L184.0,110.2 L191.7,101.6 L199.3,91.1 L207.0,79.1 L214.7,66.4 L222.3,54.1 L230.0,43.5 L237.7,35.9 L245.3,32.1 L253.0,32.8 L260.7,37.8 L268.3,46.5 L276.0,57.8 L283.7,70.3 L291.3,82.9 L299.0,94.5 L306.7,104.4 L314.3,112.4 L322.0,118.4 L329.7,122.7 L337.3,125.7 L345.0,127.5 L352.7,128.6 L360.3,129.3 L368.0,129.6 L375.7,129.8 L383.3,129.9 L391.0,130.0 L398.7,130.0 L406.3,130.0 L414.0,130.0 L421.7,130.0 L429.3,130.0 L437.0,130.0 L444.7,130.0 L452.3,130.0 L460.0,130.0 L460.0,130 L0.0,130 Z" fill="rgba(255,209,102,0.18)" stroke="#ffd166" stroke-width="2.5"/>
+<path d="M0.0,128.1 L7.7,127.6 L15.3,126.9 L23.0,126.2 L30.7,125.3 L38.3,124.3 L46.0,123.1 L53.7,121.8 L61.3,120.2 L69.0,118.5 L76.7,116.6 L84.3,114.6 L92.0,112.4 L99.7,110.0 L107.3,107.6 L115.0,105.0 L122.7,102.5 L130.3,100.0 L138.0,97.5 L145.7,95.2 L153.3,93.0 L161.0,91.0 L168.7,89.4 L176.3,88.0 L184.0,87.0 L191.7,86.4 L199.3,86.1 L207.0,86.3 L214.7,86.8 L222.3,87.8 L230.0,89.1 L237.7,90.7 L245.3,92.6 L253.0,94.8 L260.7,97.1 L268.3,99.5 L276.0,102.1 L283.7,104.6 L291.3,107.1 L299.0,109.6 L306.7,112.0 L314.3,114.2 L322.0,116.3 L329.7,118.2 L337.3,119.9 L345.0,121.5 L352.7,122.9 L360.3,124.1 L368.0,125.2 L375.7,126.1 L383.3,126.8 L391.0,127.5 L398.7,128.0 L406.3,128.4 L414.0,128.8 L421.7,129.1 L429.3,129.3 L437.0,129.5 L444.7,129.6 L452.3,129.7 L460.0,129.8" fill="none" stroke="#6fd3ff" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M0.0,130.0 L7.7,130.0 L15.3,130.0 L23.0,130.0 L30.7,130.0 L38.3,130.0 L46.0,130.0 L53.7,130.0 L61.3,130.0 L69.0,130.0 L76.7,130.0 L84.3,130.0 L92.0,130.0 L99.7,130.0 L107.3,129.9 L115.0,129.9 L122.7,129.8 L130.3,129.5 L138.0,129.2 L145.7,128.5 L153.3,127.5 L161.0,125.9 L168.7,123.5 L176.3,120.2 L184.0,115.6 L191.7,109.6 L199.3,102.2 L207.0,93.5 L214.7,83.8 L222.3,73.7 L230.0,63.7 L237.7,54.9 L245.3,47.9 L253.0,43.6 L260.7,42.2 L268.3,44.1 L276.0,49.0 L283.7,56.3 L291.3,65.4 L299.0,75.4 L306.7,85.6 L314.3,95.1 L322.0,103.6 L329.7,110.7 L337.3,116.5 L345.0,120.8 L352.7,124.0 L360.3,126.2 L368.0,127.7 L375.7,128.7 L383.3,129.2 L391.0,129.6 L398.7,129.8 L406.3,129.9 L414.0,129.9 L421.7,130.0 L429.3,130.0 L437.0,130.0 L444.7,130.0 L452.3,130.0 L460.0,130.0" fill="none" stroke="#ff7a90" stroke-width="2"/>
+<line x1="20" y1="130" x2="450" y2="130" stroke="#b7aecb"/><line x1="40" y1="130" x2="40" y2="135" stroke="#b7aecb"/><text x="40" y="149" text-anchor="middle" fill="#b7aecb">-4</text><line x1="120" y1="130" x2="120" y2="135" stroke="#b7aecb"/><text x="120" y="149" text-anchor="middle" fill="#b7aecb">-2</text><line x1="200" y1="130" x2="200" y2="135" stroke="#b7aecb"/><text x="200" y="149" text-anchor="middle" fill="#b7aecb">0</text><line x1="280" y1="130" x2="280" y2="135" stroke="#b7aecb"/><text x="280" y="149" text-anchor="middle" fill="#b7aecb">2</text><line x1="360" y1="130" x2="360" y2="135" stroke="#b7aecb"/><text x="360" y="149" text-anchor="middle" fill="#b7aecb">4</text><line x1="440" y1="130" x2="440" y2="135" stroke="#b7aecb"/><text x="440" y="149" text-anchor="middle" fill="#b7aecb">6</text>
+<text x="72.0" y="100" fill="#6fd3ff">prior</text>
+<text x="364.0" y="84" fill="#ff7a90">likelihood</text>
+<text x="184.0" y="30" fill="#ffd166" font-weight="700">posterior</text>
+<text x="230" y="170" text-anchor="middle" fill="#b7aecb">parameter \(\theta\) (arbitrary units)</text>
+</g>
+</svg>
+<figcaption>A broad prior (centred at 0, width 2) meets a sharper likelihood (centred at 1.5, width 1). The posterior lands between them, at 1.2 with width 0.89, closer to the better-informed likelihood. The numbers are chosen for illustration.</figcaption>
+</figure>
+
+<p>When the prior is broad and the data are informative, the posterior follows the likelihood. When the data are weak, the prior has more say. Watching how the answer shifts as the prior changes is a standard check on how much to trust a result.</p>
+
+<h2>Turning noisy data into a likelihood</h2>
+<p>Where does the likelihood come from? Suppose the data are a measured series \(s\) made of a predicted signal \(h(\theta)\) plus random noise. If the noise is Gaussian, the probability of a given noise realisation falls off as an exponential of minus half the squared size of the noise, weighted by how strong the noise is at each frequency. Then, up to a constant,</p>
+\[ \mathcal{L}(s\mid\theta)\;\propto\;\exp\!\Big[-\tfrac12\,\big(s-h(\theta)\,\big|\,s-h(\theta)\big)\Big], \]
+<p>where \((a\,|\,b)\) denotes a noise-weighted overlap between two series. In plain terms: the likelihood is large when the model signal \(h(\theta)\) matches the data closely and small when the leftover is bigger than noise would plausibly produce. This is the form used when fitting gravitational-wave signals buried in detector noise, and the same idea underlies the humble least-squares line fit.</p>
+<figure>
+<svg viewBox="0 0 440 215" role="img" aria-label="Ten noisy data points scattered around a straight best-fit line.">
+<g fill="#ece8f4" font-family="Montserrat, sans-serif" font-size="12">
+<line x1="50" y1="170" x2="420" y2="170" stroke="#b7aecb"/><line x1="50" y1="20" x2="50" y2="170" stroke="#b7aecb"/>
+<line x1="50" y1="144" x2="428.0" y2="24" stroke="#b88cff" stroke-width="2.5"/>
+<circle cx="85" cy="128" r="4.5" fill="#ffd166"/><circle cx="120" cy="134" r="4.5" fill="#ffd166"/><circle cx="155" cy="108" r="4.5" fill="#ffd166"/><circle cx="190" cy="88" r="4.5" fill="#ffd166"/><circle cx="225" cy="102" r="4.5" fill="#ffd166"/><circle cx="260" cy="82" r="4.5" fill="#ffd166"/><circle cx="295" cy="50" r="4.5" fill="#ffd166"/><circle cx="330" cy="64" r="4.5" fill="#ffd166"/><circle cx="365" cy="38" r="4.5" fill="#ffd166"/><circle cx="400" cy="38" r="4.5" fill="#ffd166"/>
+<text x="235" y="200" text-anchor="middle" fill="#b7aecb">input \(t\)</text>
+<text x="20" y="95" fill="#b7aecb" transform="rotate(-90 20 95)" text-anchor="middle">signal</text>
+<text x="330" y="52" fill="#b88cff">best-fit model</text>
+</g>
+</svg>
+<figcaption>Noisy points (gold) and the model curve (purple) that makes them most probable. The data here are invented for illustration: a line with slope 1.2 and intercept 1, plus hand-chosen scatter.</figcaption>
+</figure>
+
+
+<h2>Reading off an estimate</h2>
+<p>A rule that turns data into a single number \(\hat\theta\) is called an <strong>estimator</strong>. A common choice is the value where the posterior peaks, the <em>maximum a posteriori</em> (MAP) estimate. With a flat prior this is the same as the <em>maximum-likelihood</em> estimate. Alongside it, the width of the posterior gives the uncertainty, and a range containing 90% of the posterior is a credible interval, as in the previous article.</p>
+<p>Estimators are judged by a few properties:</p>
+<ul>
+<li><strong>Bias</strong>: does the estimate, averaged over many repeated experiments, land on the true value? If not, the offset is the bias.</li>
+<li><strong>Variance (efficiency)</strong>: how much do estimates scatter between repetitions? A more efficient estimator scatters less.</li>
+<li><strong>Consistency</strong>: does the estimate converge to the truth as the amount of data grows?</li>
+<li><strong>Robustness</strong>: how much does one bad data point, an outlier, disturb it? The median, for example, shrugs off an outlier that drags the mean.</li>
+</ul>
+<p>No estimator wins on all counts, so the choice depends on the problem.</p>
+
+<h2>Many parameters at once</h2>
+<p>Real analyses fit several parameters together. A gravitational-wave signal from merging black holes, for instance, depends on masses, spins, distance, sky position and more, so the posterior is a distribution in a space with a dozen or more dimensions. It cannot be drawn directly. Physicists instead sample it numerically and show two-dimensional slices, in which correlated parameters appear as tilted ellipses, and one-dimensional summaries in which the other parameters have been averaged over. The logic is unchanged: prior times likelihood, normalised.</p>
+
+<div class="callout"><p>Bayes&rsquo; theorem does not remove uncertainty. It keeps track of it, so that every assumption, from the noise model to the prior, is stated and can be questioned.</p></div>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

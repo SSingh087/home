@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two Ways to Read a Measurement | GRA-WITTY</title>
+  <meta name="description" content="Frequentists and Bayesians use the same data to answer different questions, and the difference shows up sharply when a measurement lands in a region nature forbids.">
+  <!-- gw:meta slug="two-ways-to-read-a-measurement" title="Two Ways to Read a Measurement" dek="Frequentists and Bayesians use the same data to answer different questions, and the difference shows up sharply when a measurement lands in a region nature forbids." topic="Statistics" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Statistics &middot; 7 min read</span>
+    <h1>Two Ways to Read a Measurement</h1>
+    <p class="dek">Frequentists and Bayesians use the same data to answer different questions, and the difference shows up sharply when a measurement lands in a region nature forbids.</p>
+  </header>
+  <p>Every measurement in physics comes with an uncertainty. A lab reports a mass, a rate or a time, followed by a plus-or-minus. Yet the statement "the true value lies in this range with 90% confidence" hides a subtle question: <em>probability of what, exactly?</em> Two schools of statistics answer differently, and understanding the split makes experimental results far easier to read.</p>
+
+<h2>Probability: a short foundation</h2>
+<p>Both schools start from the same rules. The mathematician Andrey Kolmogorov showed that probability needs only three axioms. For any event \(A\), the probability is never negative, \(P(A)\ge 0\). The probability that <em>something</em> in the full set of possible outcomes \(S\) happens is one, \(P(S)=1\). And for events that cannot happen together, probabilities add: \(P(A\text{ or }B)=P(A)+P(B)\).</p>
+<p>From these we get <em>conditional probability</em>, the chance of \(A\) once we know \(B\) has happened:</p>
+\[ P(A\mid B)=\frac{P(A\cap B)}{P(B)}. \]
+<p>Here \(A\cap B\) means "both \(A\) and \(B\)". The idea is simply to shrink the world of possibilities to the cases where \(B\) holds, then ask what fraction also has \(A\). Everything below is built on this one formula.</p>
+
+<h2>The frequentist reading</h2>
+<p>A frequentist treats probability as a long-run frequency. The true value of the quantity, call it \(x_t\), is a fixed number. It is unknown, but it is not random. What <em>is</em> random is the data: repeat the experiment and the noise gives a slightly different result \(x\) each time. The natural object is therefore \(P(x\mid x_t)\), the distribution of results for a given truth.</p>
+<p>Jerzy Neyman turned this into a recipe for the <strong>confidence interval</strong>:</p>
+<ol>
+<li>Pick a possible true value \(x_t\). Using the noise model (often a Gaussian bell curve), mark off a range of measurements that contains 90% of the probability, for instance leaving 5% in each tail.</li>
+<li>Repeat for every possible \(x_t\). This builds a band, sometimes called a confidence belt.</li>
+<li>Run the experiment once and read off your result \(x_0\). The confidence interval \([x_1,x_2]\) is the set of true values whose 90% range includes \(x_0\).</li>
+</ol>
+<p>For a Gaussian with standard deviation \(\sigma\), the symmetric version works out to \(x_0\pm1.645\,\sigma\).</p>
+
+<h2>What "90%" really means</h2>
+<p>Here is the catch. Once the experiment is done, the interval \([x_1,x_2]\) either contains the true value or it does not. The 90% is not a probability attached to <em>this</em> interval. It describes the <em>procedure</em>: if you carried out the same recipe on many independent experiments, about 90% of the intervals produced would contain the truth.</p>
+<figure>
+<svg viewBox="0 0 500 235" role="img" aria-label="Ten intervals from ten imagined experiments around one fixed true value; nine contain it and one misses.">
+<g fill="#ece8f4" font-family="Montserrat, sans-serif" font-size="13">
+<line x1="196" y1="26" x2="328" y2="26" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="262" cy="26" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="136" y1="45" x2="268" y2="45" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="202" cy="45" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="216" y1="64" x2="348" y2="64" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="282" cy="64" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="176" y1="83" x2="308" y2="83" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="242" cy="83" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="260" y1="102" x2="392" y2="102" stroke="#ff7a90" stroke-width="4" stroke-linecap="round"/><circle cx="326" cy="102" r="3.5" fill="#14081d" stroke="#ff7a90" stroke-width="2"/><line x1="156" y1="121" x2="288" y2="121" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="222" cy="121" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="204" y1="140" x2="336" y2="140" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="270" cy="140" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="124" y1="159" x2="256" y2="159" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="190" cy="159" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="228" y1="178" x2="360" y2="178" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="294" cy="178" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/><line x1="188" y1="197" x2="320" y2="197" stroke="#6fd3ff" stroke-width="4" stroke-linecap="round"/><circle cx="254" cy="197" r="3.5" fill="#14081d" stroke="#6fd3ff" stroke-width="2"/>
+<line x1="250" y1="8" x2="250" y2="218" stroke="#ffd166" stroke-dasharray="5 4" stroke-width="1.5"/>
+<text x="256" y="230" fill="#ffd166">true value (fixed)</text>
+<text x="408" y="119" fill="#ff7a90">misses</text>
+</g>
+</svg>
+<figcaption>Ten imagined repetitions of an experiment, each reporting its own 90% interval (with the measurement as a dot). The true value stays put; the intervals move. In a long run, about nine in ten contain it. This sketch is illustrative, not real data.</figcaption>
+</figure>
+
+<div class="callout"><p>A frequentist 90% interval is a promise about a method&rsquo;s long-run success rate, not a statement of 90% belief about one particular interval.</p></div>
+<p>Many people read intervals the other way round, as "there is a 90% chance the truth is in here". That sentence is natural, and it is exactly what the other school sets out to provide.</p>
+
+<h2>The Bayesian reading</h2>
+<p>A Bayesian lets probability express degrees of belief. Now the measurement \(x_0\) is the fixed thing, since it is what you actually have, and the unknown true value is described by a distribution, \(P(x_t\mid x_0)\). A range holding 90% of this distribution is called a <em>credible interval</em>, and it does mean "90% probability that the truth is here, given the data and my assumptions".</p>
+<p>The price is that this distribution cannot be computed from the noise model alone. It also needs a <em>prior</em>: what you believed about \(x_t\) before the measurement. The next article in this series shows how Bayes&rsquo; theorem combines the two.</p>
+<figure>
+<svg viewBox="0 0 640 215" role="img" aria-label="Two panels with the same bell curve. Left: the data vary around a fixed true value. Right: the true value varies around fixed data.">
+<g fill="#ece8f4" font-family="Montserrat, sans-serif" font-size="13">
+<text x="160" y="22" text-anchor="middle" font-weight="700" fill="#6fd3ff">Frequentist</text>
+<text x="480" y="22" text-anchor="middle" font-weight="700" fill="#b88cff">Bayesian</text>
+<g transform="translate(10,20)">
+<line x1="20" y1="150" x2="290" y2="150" stroke="#b7aecb"/>
+<path d="M38.0,149.5 L41.7,149.2 L45.5,149.0 L49.2,148.6 L52.9,148.1 L56.7,147.4 L60.4,146.6 L64.1,145.6 L67.9,144.3 L71.6,142.7 L75.3,140.8 L79.1,138.5 L82.8,135.8 L86.5,132.6 L90.3,129.0 L94.0,125.0 L97.7,120.5 L101.5,115.6 L105.2,110.3 L108.9,104.8 L112.7,99.0 L116.4,93.2 L120.1,87.5 L123.9,81.9 L127.6,76.7 L131.3,71.9 L135.1,67.8 L138.8,64.5 L142.5,62.0 L146.3,60.5 L150.0,60.0 L153.7,60.5 L157.5,62.0 L161.2,64.5 L164.9,67.8 L168.7,71.9 L172.4,76.7 L176.1,81.9 L179.9,87.5 L183.6,93.2 L187.3,99.0 L191.1,104.8 L194.8,110.3 L198.5,115.6 L202.3,120.5 L206.0,125.0 L209.7,129.0 L213.5,132.6 L217.2,135.8 L220.9,138.5 L224.7,140.8 L228.4,142.7 L232.1,144.3 L235.9,145.6 L239.6,146.6 L243.3,147.4 L247.1,148.1 L250.8,148.6 L254.5,149.0 L258.3,149.2 L262.0,149.5" fill="rgba(111,211,255,0.18)" stroke="#6fd3ff" stroke-width="2"/>
+<line x1="150" y1="40" x2="150" y2="150" stroke="#ece8f4" stroke-dasharray="4 4"/>
+<text x="150" y="36" text-anchor="middle">fixed true value</text>
+<text x="155" y="170" text-anchor="middle" fill="#b7aecb">possible measurements x</text>
+<circle cx="205" cy="125" r="5" fill="#ffd166"/>
+<text x="212" y="118" fill="#ffd166">one result</text>
+</g>
+<g transform="translate(330,20)">
+<line x1="20" y1="150" x2="290" y2="150" stroke="#b7aecb"/>
+<path d="M38.0,149.5 L41.7,149.2 L45.5,149.0 L49.2,148.6 L52.9,148.1 L56.7,147.4 L60.4,146.6 L64.1,145.6 L67.9,144.3 L71.6,142.7 L75.3,140.8 L79.1,138.5 L82.8,135.8 L86.5,132.6 L90.3,129.0 L94.0,125.0 L97.7,120.5 L101.5,115.6 L105.2,110.3 L108.9,104.8 L112.7,99.0 L116.4,93.2 L120.1,87.5 L123.9,81.9 L127.6,76.7 L131.3,71.9 L135.1,67.8 L138.8,64.5 L142.5,62.0 L146.3,60.5 L150.0,60.0 L153.7,60.5 L157.5,62.0 L161.2,64.5 L164.9,67.8 L168.7,71.9 L172.4,76.7 L176.1,81.9 L179.9,87.5 L183.6,93.2 L187.3,99.0 L191.1,104.8 L194.8,110.3 L198.5,115.6 L202.3,120.5 L206.0,125.0 L209.7,129.0 L213.5,132.6 L217.2,135.8 L220.9,138.5 L224.7,140.8 L228.4,142.7 L232.1,144.3 L235.9,145.6 L239.6,146.6 L243.3,147.4 L247.1,148.1 L250.8,148.6 L254.5,149.0 L258.3,149.2 L262.0,149.5" fill="rgba(184,140,255,0.2)" stroke="#b88cff" stroke-width="2"/>
+<line x1="150" y1="40" x2="150" y2="150" stroke="#ffd166" stroke-width="2"/>
+<text x="150" y="36" text-anchor="middle" fill="#ffd166">fixed measurement</text>
+<text x="155" y="170" text-anchor="middle" fill="#b7aecb">possible true values</text>
+</g>
+</g>
+</svg>
+<figcaption>The same bell shape answers two different questions. On the left the true value is held fixed and the data are the random quantity. On the right the measurement is held fixed and the true value is described by a probability distribution.</figcaption>
+</figure>
+
+<p>For a simple Gaussian measurement with no special prior knowledge, the two recipes give numerically similar intervals. That is why the difference is easy to miss. It becomes unmistakable at a boundary.</p>
+
+<h2>When nature draws a boundary</h2>
+<p>Consider the squared mass of the neutrino, \(m_\nu^2\). Physically it cannot be negative. But an experiment measures it with noise, so an individual fitted value can come out negative, just as a noisy thermometer can read below absolute zero. Suppose the result lands two standard deviations below zero.</p>
+<p>The frequentist recipe, applied naively with a central 90% interval, returns roughly \(x_0\pm1.645\sigma\), which here lies entirely in the unphysical region. This does not make the procedure wrong in its own terms: across many experiments, 90% of such intervals still cover the truth, and an unlucky downward fluctuation is part of that bargain. But as a report to the reader, an interval of impossible values is unhelpful. (Statisticians have refined the construction to avoid empty or unphysical intervals; the Feldman&ndash;Cousins method is a well-known example.)</p>
+<p>The Bayesian answer is different in kind. By writing a prior that assigns zero probability to \(m_\nu^2<0\), the posterior is automatically confined to the allowed region. With a flat prior above zero and a result two standard deviations below it, the 90% credible upper bound comes out near \(0.84\sigma\), a positive and physically sensible number.</p>
+<figure>
+<svg viewBox="0 0 440 262" role="img" aria-label="Likelihood centred at minus two sigma, a physical boundary at zero, a frequentist interval lying entirely below zero, and a Bayesian posterior living only above zero.">
+<g fill="#ece8f4" font-family="Montserrat, sans-serif" font-size="12">
+<rect x="-40" y="10" width="250" height="140" fill="rgba(255,122,144,0.08)"/>
+<text x="85.0" y="26" text-anchor="middle" fill="#ff7a90">unphysical: \(m^2&lt;0\)</text>
+<path d="M-30.0,148.2 L-23.0,147.4 L-16.0,146.2 L-9.0,144.7 L-2.0,142.7 L5.0,140.1 L12.0,136.8 L19.0,132.8 L26.0,128.1 L33.0,122.5 L40.0,116.2 L47.0,109.3 L54.0,101.9 L61.0,94.3 L68.0,86.8 L75.0,79.6 L82.0,73.1 L89.0,67.6 L96.0,63.5 L103.0,60.9 L110.0,60.0 L117.0,60.9 L124.0,63.5 L131.0,67.6 L138.0,73.1 L145.0,79.6 L152.0,86.8 L159.0,94.3 L166.0,101.9 L173.0,109.3 L180.0,116.2 L187.0,122.5 L194.0,128.1 L201.0,132.8 L208.0,136.8 L215.0,140.1 L222.0,142.7 L229.0,144.7 L236.0,146.2 L243.0,147.4 L250.0,148.2 L257.0,148.8 L264.0,149.2 L271.0,149.5 L278.0,149.7 L285.0,149.8 L292.0,149.9 L299.0,149.9 L306.0,150.0 L313.0,150.0 L320.0,150.0 L327.0,150.0 L334.0,150.0 L341.0,150.0 L348.0,150.0 L355.0,150.0 L362.0,150.0 L369.0,150.0 L376.0,150.0 L383.0,150.0 L390.0,150.0" fill="none" stroke="#6fd3ff" stroke-width="2"/>
+<path d="M210.0,60.0 L213.0,70.3 L216.0,79.7 L219.0,88.2 L222.0,95.9 L225.0,102.8 L228.0,108.9 L231.0,114.4 L234.0,119.3 L237.0,123.6 L240.0,127.4 L243.0,130.7 L246.0,133.5 L249.0,136.0 L252.0,138.2 L255.0,140.1 L258.0,141.7 L261.0,143.0 L264.0,144.2 L267.0,145.2 L270.0,146.0 L273.0,146.7 L276.0,147.3 L279.0,147.8 L282.0,148.2 L285.0,148.5 L288.0,148.8 L291.0,149.1 L294.0,149.2 L297.0,149.4 L300.0,149.5 L303.0,149.6 L306.0,149.7 L309.0,149.8 L312.0,149.8 L315.0,149.9 L318.0,149.9 L321.0,149.9 L324.0,149.9 L327.0,149.9 L330.0,150.0 L333.0,150.0 L336.0,150.0 L339.0,150.0 L342.0,150.0 L345.0,150.0 L348.0,150.0 L351.0,150.0 L354.0,150.0 L357.0,150.0 L360.0,150.0 L363.0,150.0 L366.0,150.0 L369.0,150.0 L372.0,150.0 L375.0,150.0 L378.0,150.0 L381.0,150.0 L384.0,150.0 L387.0,150.0 L390.0,150.0 L390.0,150 L210.0,150 Z" fill="rgba(184,140,255,0.3)" stroke="#b88cff" stroke-width="2"/>
+<line x1="210" y1="10" x2="210" y2="150" stroke="#ffd166" stroke-width="2"/>
+<line x1="20" y1="150" x2="430" y2="150" stroke="#b7aecb"/>
+<line x1="-40" y1="150" x2="-40" y2="155" stroke="#b7aecb"/><text x="-40" y="169" text-anchor="middle" fill="#b7aecb">-5</text><line x1="10" y1="150" x2="10" y2="155" stroke="#b7aecb"/><text x="10" y="169" text-anchor="middle" fill="#b7aecb">-4</text><line x1="60" y1="150" x2="60" y2="155" stroke="#b7aecb"/><text x="60" y="169" text-anchor="middle" fill="#b7aecb">-3</text><line x1="110" y1="150" x2="110" y2="155" stroke="#b7aecb"/><text x="110" y="169" text-anchor="middle" fill="#b7aecb">-2</text><line x1="160" y1="150" x2="160" y2="155" stroke="#b7aecb"/><text x="160" y="169" text-anchor="middle" fill="#b7aecb">-1</text><line x1="210" y1="150" x2="210" y2="155" stroke="#b7aecb"/><text x="210" y="169" text-anchor="middle" fill="#b7aecb">0</text><line x1="260" y1="150" x2="260" y2="155" stroke="#b7aecb"/><text x="260" y="169" text-anchor="middle" fill="#b7aecb">1</text><line x1="310" y1="150" x2="310" y2="155" stroke="#b7aecb"/><text x="310" y="169" text-anchor="middle" fill="#b7aecb">2</text><line x1="360" y1="150" x2="360" y2="155" stroke="#b7aecb"/><text x="360" y="169" text-anchor="middle" fill="#b7aecb">3</text>
+<text x="225" y="186" text-anchor="middle" fill="#b7aecb">estimate of \(m^2\), in units of the measurement uncertainty \(\sigma\)</text>
+<line x1="27.75" y1="202" x2="192.25" y2="202" stroke="#6fd3ff" stroke-width="5" stroke-linecap="round"/>
+<text x="27.75" y="228" fill="#6fd3ff">frequentist 90% interval</text>
+<line x1="210" y1="202" x2="252.0" y2="202" stroke="#b88cff" stroke-width="5" stroke-linecap="round"/>
+<text x="217.5" y="228" fill="#b88cff">Bayesian 90% bound</text>
+<text x="110" y="54" text-anchor="middle" fill="#6fd3ff">likelihood</text>
+</g>
+</svg>
+<figcaption>A measurement landing two standard deviations below zero. The likelihood (blue curve) peaks in the forbidden region. A central 90% frequentist interval can sit entirely below zero; a Bayesian posterior (purple, rescaled to the same height) is confined to the allowed side. Values are in units of \(\sigma\) and the sketch is schematic.</figcaption>
+</figure>
+
+
+<h2>Which one is right?</h2>
+<p>Neither is wrong, and they are not competing about arithmetic. They answer different questions. The frequentist asks, "how would this procedure behave over many repetitions?" The Bayesian asks, "given what I measured and what I assumed, what should I believe?" The Bayesian answer depends on the prior, and a result that looks strong under one prior can look weaker under another. The frequentist answer avoids priors but can be awkward to interpret near boundaries.</p>
+<p>Good practice is to state clearly which kind of interval is being quoted, and, when the data are weak, to show how the answer changes with the method. A careful reader who knows the difference will not mistake a coverage promise for a belief, or a belief for a guarantee.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>
