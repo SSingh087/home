@@ -102,12 +102,6 @@ p { margin: 0 0 1em; font-size: clamp(1rem, 1.5vw, 1.1rem); }
 .team .card h3 a { border: 0; color: inherit; }
 .team .card h3 a:hover { color: var(--accent-2); }
 
-.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); }
-.timeline li { position: relative; padding: 0 0 18px 18px; font-size: 0.97rem; }
-.timeline li::before { content: ""; position: absolute; left: -29px; top: 8px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.timeline time, .paper-list time { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--accent); }
-.timeline b { color: #fff; }
-
 .paper-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .paper-list li { padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--card); border-radius: 0 10px 10px 0; font-size: 0.95rem; }
 .paper-list em { color: var(--muted); font-style: normal; display: block; font-size: 0.85rem; }
@@ -118,6 +112,22 @@ p { margin: 0 0 1em; font-size: clamp(1rem, 1.5vw, 1.1rem); }
   color: #fff; font-weight: 700; font-size: 0.9rem;
 }
 .btn:hover { background: var(--accent); color: var(--bg); }
+
+.articles { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.article {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 20px 22px; border-radius: 14px; border: 1px solid var(--line);
+  background: var(--card); color: var(--text);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.article:hover { transform: translateY(-3px); border-color: var(--accent); background: rgba(184, 140, 255, 0.1); color: var(--text); }
+.article h3 { margin: 0; font-size: 1.1rem; line-height: 1.35; }
+.article .kicker { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.article .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag-chip { font-size: 0.72rem; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.article .read { margin-top: auto; padding-top: 8px; font-size: 0.85rem; font-weight: 700; color: var(--accent-2); }
+.article.featured { grid-column: 1 / -1; background: linear-gradient(135deg, rgba(184,140,255,0.16), rgba(111,211,255,0.08)); }
+.article.featured h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); }
 
 /* ---------- Social icons ---------- */
 .wrapper { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; list-style: none; padding: 0; margin: 24px 0 0; }
