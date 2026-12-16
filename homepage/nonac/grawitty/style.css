@@ -31,15 +31,14 @@ a { color: var(--accent-2); text-decoration: none; border-bottom: 1px solid rgba
 a:hover { color: #fff; border-bottom-color: #fff; }
 
 /* ---------- Loader page ---------- */
-body.loader { background: #14081d; }
+body.loader { background: #150a1e; overflow: hidden; }
 .video-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
-  padding: 16px;
+  height: 100vh;
 }
-.video-container video { width: min(800px, 100%); height: auto; border-radius: 12px; }
+.video-container video { width: auto; height: auto; max-width: 100%; max-height: 92vh; }
 .skip { position: fixed; right: 16px; bottom: 16px; font-size: 0.85rem; }
 
 /* ---------- Top bar ---------- */
