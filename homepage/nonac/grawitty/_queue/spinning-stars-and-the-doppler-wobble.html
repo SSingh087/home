@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spinning Stars and the Doppler Wobble | GRA-WITTY</title>
+  <meta name="description" content="Continuous gravitational waves from spinning neutron stars are faint, but they last for years, and careful accounting for the Earth's motion turns that patience into sensitivity.">
+  <!-- gw:meta slug="spinning-stars-and-the-doppler-wobble" title="Spinning Stars and the Doppler Wobble" dek="Continuous gravitational waves from spinning neutron stars are faint, but they last for years, and careful accounting for the Earth's motion turns that patience into sensitivity." topic="Data analysis" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Data analysis &middot; 6 min read</span>
+    <h1>Spinning Stars and the Doppler Wobble</h1>
+    <p class="dek">Continuous gravitational waves from spinning neutron stars are faint, but they last for years, and careful accounting for the Earth's motion turns that patience into sensitivity.</p>
+  </header>
+    <p>Not every gravitational wave is a brief flash. A neutron star that is spinning rapidly and is not perfectly round, with a tiny lump or ridge on its surface, should keep sending out waves at an almost constant frequency for years. These are called <em>continuous waves</em>. None has been detected yet, but searching for them is an active area, and the way those searches work shows how patient data analysis can make up for a very faint signal.</p>
+
+  <h2>Weak, but it does not stop</h2>
+  <p>A spinning lump radiates far less than a merging pair of black holes. The wave it produces at the detector is tiny, much smaller in amplitude than the short bursts discussed in <a href="./hunting-for-bursts.html">the companion article on bursts</a>. Its compensating virtue is duration. A merger passes through the band in seconds; a spinning star keeps going.</p>
+  <p>Why does time help? Think of a steady musical note buried in hiss. If you listen for a fraction of a second you hear only hiss, but if you listen long enough, the note adds up coherently while the hiss, being random, adds up more slowly. In the language of the field: with an observation of length \(T\), the signal power collected grows in proportion to \(T\), so the signal-to-noise ratio squared goes roughly as</p>
+  \[ \mathrm{SNR}^2 \;\propto\; \frac{|h|^2\,T}{S_n(f_0)}, \]
+  <p>where \(h\) is the wave amplitude, \(f_0\) its frequency and \(S_n\) the detector's noise power spectral density. Equivalently, the smallest amplitude we can detect shrinks as \(1/\sqrt{T}\). Ten times longer observation reaches signals about three times weaker. Months of data can dig out signals far below the level of any burst.</p>
+
+  <h2>The simplest case: a spectral line</h2>
+  <p>Imagine, ignoring Earth's motion for the moment, a short observation, much shorter than a day. The wave is then essentially a pure sine at \(f_0\). Resolving frequencies from a stretch of data lasting \(T\) is limited to a bin width \(\delta f = 1/T\), and the matched filter collapses to a single bin of the Fourier transform. One fast Fourier transform checks every possible \(f_0\) at once: you look at the power spectrum and ask whether there is a suspicious line standing above its neighbours.</p>
+  <p>The catch is that the real signal is not so tidy. Two effects stop it from being a perfect line, and both come from the fact that we observe from a spinning, orbiting planet.</p>
+
+  <h2>Modulation one: the antenna pattern turns with the Earth</h2>
+  <p>A detector does not respond equally to every direction in the sky. Its response to the two polarizations of a wave is described by two numbers, \(F_+\) and \(F_\times\), that depend on where the source is relative to the detector and on the wave's polarization angle \(\psi\). The detector output has the form</p>
+  \[ h(t) = F_+(t)\,h_+(t) + F_\times(t)\,h_\times(t), \]
+  <p>where \(h_+\) and \(h_\times\) are two sinusoids at \(f_0\), one shifted a quarter of a cycle relative to the other. For a source fixed among the stars, the Earth's rotation continually changes its apparent direction as seen by the detector. So \(F_+\) and \(F_\times\) vary repeating once per sidereal day. The wave's strength in the detector therefore swells and fades through the day, and the line in the spectrum acquires faint companions spaced by the rotation frequency.</p>
+  <p>For observations longer than a day, a practical simplification is to average the response over sky position and polarization, leaving an effective amplitude that sets the minimum detectable amplitude.</p>
+
+  <h2>Modulation two: the Doppler wobble</h2>
+  <p>The second effect will be familiar from an ambulance siren. When the observer moves toward a source, the observed frequency goes up, and when away, it goes down. To first order in the velocity,</p>
+  \[ f_{\mathrm{obs}} = f_0\left(1 + \frac{\vec v\cdot\hat n}{c}\right), \]
+  <p>where \(\vec v\) is the detector's velocity and \(\hat n\) the direction to the source. The Earth supplies two such velocities. Its daily rotation gives a speed of a few hundred metres per second at a mid-latitude site, producing a fractional shift of order a millionth. Its orbit around the Sun, at roughly 30 kilometres per second, produces a fractional shift of order \(10^{-4}\), about a hundred times larger, and it changes smoothly over the year as the Earth swings around.</p>
+  <p>Why does this matter? A shift is harmless while it stays smaller than the frequency bin \(1/T\). But as \(T\) grows the bin shrinks, and the unavoidable Doppler drift soon exceeds it. The signal's power is then smeared across many bins instead of piling up in one, and the benefit of long observation is lost. The orbital motion, being much faster, dominates.</p>
+  <figure>
+    <svg viewBox="0 0 640 290" role="img" aria-label="Two panels. The top panel shows a signal strength rising and falling once per sidereal day. The bottom panel shows the observed frequency wobbling slowly above and below the true frequency, which is drawn as a flat dashed line." style="background:#1d1030;border-radius:12px">
+      <g font-family="Montserrat,sans-serif" font-size="12" fill="#ece8f4">
+        <text x="40" y="22">Amplitude modulation: signal strength in the detector</text>
+        <polyline fill="none" stroke="#6fd3ff" stroke-width="2" points="40.0,75.4 45.6,74.3 51.2,73.3 56.8,72.4 62.4,71.7 68.0,71.1 73.6,70.7 79.2,70.5 84.8,70.4 90.4,70.4 96.0,70.5 101.6,70.8 107.2,71.2 112.8,71.7 118.4,72.2 124.0,72.9 129.6,73.6 135.2,74.3 140.8,75.1 146.4,76.0 152.0,76.8 157.6,77.7 163.2,78.6 168.8,79.5 174.4,80.3 180.0,81.2 185.6,82.0 191.2,82.9 196.8,83.7 202.4,84.4 208.0,85.2 213.6,85.9 219.2,86.7 224.8,87.4 230.4,88.1 236.0,88.8 241.6,89.5 247.2,90.2 252.8,90.9 258.4,91.7 264.0,92.5 269.6,93.3 275.2,94.1 280.8,95.0 286.4,94.1 292.0,93.1 297.6,92.1 303.2,91.0 308.8,89.8 314.4,88.7 320.0,87.4 325.6,86.2 331.2,84.9 336.8,83.6 342.4,82.2 348.0,80.8 353.6,79.5 359.2,78.1 364.8,76.8 370.4,75.5 376.0,74.2 381.6,73.1 387.2,71.9 392.8,70.9 398.4,70.0 404.0,69.2 409.6,68.5 415.2,67.9 420.8,67.5 426.4,67.2 432.0,67.1 437.6,67.2 443.2,67.4 448.8,67.8 454.4,68.4 460.0,69.2 465.6,70.1 471.2,71.2 476.8,72.5 482.4,73.9 488.0,75.5 493.6,77.2 499.2,79.0 504.8,81.0 510.4,83.0 516.0,85.1 521.6,87.3 527.2,89.5 532.8,91.7 538.4,93.9 544.0,93.8 549.6,91.6 555.2,89.5 560.8,87.3 566.4,85.3 572.0,83.4 577.6,81.5 583.2,79.8 588.8,78.2 594.4,76.8 600.0,75.4"/>
+        <line x1="40" y1="100" x2="600" y2="100" stroke="#ffffff" stroke-opacity=".25"/>
+        <text x="40" y="125" fill="#b7aecb" font-size="11">repeats every sidereal day</text>
+        <text x="40" y="170">Doppler modulation: observed frequency</text>
+        <line x1="40" y1="235" x2="600" y2="235" stroke="#b7aecb" stroke-dasharray="5 4"/>
+        <polyline fill="none" stroke="#b88cff" stroke-width="2" points="40.0,235.0 45.6,238.5 51.2,241.7 56.8,244.6 62.4,246.8 68.0,248.3 73.6,249.0 79.2,248.8 84.8,247.7 90.4,245.8 96.0,243.2 101.6,240.2 107.2,236.8 112.8,233.2 118.4,229.8 124.0,226.8 129.6,224.2 135.2,222.3 140.8,221.2 146.4,221.0 152.0,221.7 157.6,223.2 163.2,225.4 168.8,228.3 174.4,231.5 180.0,235.0 185.6,238.5 191.2,241.7 196.8,244.6 202.4,246.8 208.0,248.3 213.6,249.0 219.2,248.8 224.8,247.7 230.4,245.8 236.0,243.2 241.6,240.2 247.2,236.8 252.8,233.2 258.4,229.8 264.0,226.8 269.6,224.2 275.2,222.3 280.8,221.2 286.4,221.0 292.0,221.7 297.6,223.2 303.2,225.4 308.8,228.3 314.4,231.5 320.0,235.0 325.6,238.5 331.2,241.7 336.8,244.6 342.4,246.8 348.0,248.3 353.6,249.0 359.2,248.8 364.8,247.7 370.4,245.8 376.0,243.2 381.6,240.2 387.2,236.8 392.8,233.2 398.4,229.8 404.0,226.8 409.6,224.2 415.2,222.3 420.8,221.2 426.4,221.0 432.0,221.7 437.6,223.2 443.2,225.4 448.8,228.3 454.4,231.5 460.0,235.0 465.6,238.5 471.2,241.7 476.8,244.6 482.4,246.8 488.0,248.3 493.6,249.0 499.2,248.8 504.8,247.7 510.4,245.8 516.0,243.2 521.6,240.2 527.2,236.8 532.8,233.2 538.4,229.8 544.0,226.8 549.6,224.2 555.2,222.3 560.8,221.2 566.4,221.0 572.0,221.7 577.6,223.2 583.2,225.4 588.8,228.3 594.4,231.5 600.0,235.0"/>
+        <text x="604" y="239" font-size="11" fill="#b7aecb" text-anchor="end" dy="-6">true f0</text>
+        <text x="320" y="278" text-anchor="middle">time</text>
+      </g>
+    </svg>
+    <figcaption>A cartoon, not computed from a real source, and the size of the wobble is exaggerated. Top: the detector's response to a fixed sky position changes as the Earth turns. Bottom: the Doppler effect makes the received frequency oscillate around its true value.</figcaption>
+  </figure>
+
+  <h2>Undoing the motion</h2>
+  <p>Fortunately both effects are known precisely, because the Earth's rotation and orbit are known very accurately. If we suppose the source sits at a particular direction, we can compute what its signal would look like and correct for the Doppler shift by resampling the data in time, which turns the wobbling frequency back into a steady line. If the guess is right, the line snaps into a single bin; if wrong, it stays smeared.</p>
+  <p>That is the computational challenge of the field. The sky direction is unknown, so the correction has to be tried over a fine grid of directions, and over a range of possible frequencies and slow frequency drifts, since a star that radiates away rotational energy spins down. A year of data times a fine grid of guesses is a large amount of computing. Searches trade off between fully coherent analysis, which is the most sensitive but the most expensive, and splitting the data into chunks that are analysed separately and combined afterwards.</p>
+  <div class="callout"><p>Burst searches are limited by how loud a flash can be. Continuous-wave searches are limited by how long, and how carefully, we can listen.</p></div>
+
+  <h2>Why bother</h2>
+  <p>A detection would tell us about the shape of a neutron star's crust and interior, which are otherwise hard to probe. A non-detection is useful too: it puts an upper limit on how lumpy a given star can be. Either way the observation time \(T\) is the main lever, and it keeps growing as detectors run.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

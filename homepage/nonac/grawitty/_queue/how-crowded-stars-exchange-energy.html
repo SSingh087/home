@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How crowded stars exchange energy | GRA-WITTY</title>
+  <meta name="description" content="Three clocks, crossing, relaxation and collision, show how a dense cluster of stars slowly forgets its past without ever really colliding.">
+  <!-- gw:meta slug="how-crowded-stars-exchange-energy" title="How crowded stars exchange energy" dek="Three clocks, crossing, relaxation and collision, show how a dense cluster of stars slowly forgets its past without ever really colliding." topic="Black holes" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Black holes &middot; 6 min read</span>
+    <h1>How crowded stars exchange energy</h1>
+    <p class="dek">Three clocks, crossing, relaxation and collision, show how a dense cluster of stars slowly forgets its past without ever really colliding.</p>
+  </header>
+    <p>Picture the centre of a galaxy as a vast, slow-moving crowd. No two stars ever actually collide in the everyday sense, yet over millions and billions of years they do exchange energy and momentum through gravity. Three characteristic times tell us how much each effect matters: the <em>crossing time</em>, the <em>relaxation time</em> and the <em>collision time</em>. Comparing them tells us what kind of system we are looking at, and whether stars in a galactic nucleus can ever be steered onto the orbits that lead to an EMRI.</p>
+
+  <h2>The crossing time</h2>
+  <p>The simplest clock is how long a typical star takes to cross the system:</p>
+  \[ t_{\rm cross} \sim \frac{R}{\sigma}, \]
+  <p>where \(R\) is a characteristic size, for instance the radius containing half the stars, and \(\sigma\) is the <em>velocity dispersion</em>, the typical spread of stellar speeds about their average. In a system that has settled into balance (<em>virial equilibrium</em>), \(\sigma\) is set by gravity itself, \(\sigma^2 \sim GM/R\), so \(t_{\rm cross}\) is of the order \(\sqrt{R^3/GM}\), or equivalently \(1/\sqrt{G\rho}\) for mean density \(\rho\). This is also called the dynamical time. It is the time over which orbits actually unfold.</p>
+
+  <h2>Many small nudges: the relaxation time</h2>
+  <p>Now follow one star as it passes another. Gravity bends its path. For a single encounter with <em>impact parameter</em> \(b\), the distance of closest approach if there were no bending, the deflection angle \(\theta\) obeys</p>
+  \[ \tan\frac{\theta}{2} = \frac{b_0}{b}, \qquad b_0 = \frac{G(m_1+m_2)}{v_{\rm rel}^2}, \]
+  <p>where \(m_1\) and \(m_2\) are the two masses and \(v_{\rm rel}\) is their relative speed. Heavier stars deflect more, and faster passages deflect less. Strong bends, with \(b\) comparable to \(b_0\), are very rare. What matters is the huge number of distant, gentle passes.</p>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="b1t b1d" width="640">
+<title id="b1t">A single gravitational encounter</title><desc id="b1d">A star moves along a straight line and passes a second star at impact parameter b; its path bends by an angle theta toward the second star.</desc>
+<rect width="640" height="300" fill="#1d1030" rx="12"/>
+<line x1="40" y1="90" x2="330" y2="90" stroke="#b7aecb" stroke-dasharray="4 5" stroke-width="1"/>
+<path d="M 40 90 Q 300 90 400 130 L 600 215" fill="none" stroke="#b88cff" stroke-width="2.2"/>
+<circle cx="330" cy="200" r="11" fill="#6fd3ff"/>
+<line x1="330" y1="90" x2="330" y2="189" stroke="#ece8f4" stroke-width="1.2"/>
+<text x="342" y="150" fill="#ece8f4" font-size="15" text-anchor="start" font-family="Montserrat, sans-serif">b</text><text x="330" y="232" fill="#ece8f4" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">field star</text><text x="60" y="70" fill="#b88cff" font-size="13" text-anchor="start" font-family="Montserrat, sans-serif">moving star</text><text x="535" y="112" fill="#ece8f4" font-size="15" text-anchor="start" font-family="Montserrat, sans-serif">&theta;</text><text x="320" y="278" fill="#b7aecb" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">Small bends from many distant passes add up like a random walk</text>
+<path d="M 470 90 L 600 90" stroke="#b7aecb" stroke-dasharray="4 5" stroke-width="1"/>
+<path d="M 520 90 A 40 40 0 0 1 513 112" fill="none" stroke="#ece8f4" stroke-width="1.2"/>
+</svg>
+    <figcaption>Figure 1. One gravitational encounter. The moving star passes a field star at impact parameter b and its path turns through an angle &theta;. Averaged over a random crowd, the bends cancel in direction but not in size.</figcaption>
+  </figure>
+  <p>Each bend points in a random direction, so on average they cancel: the star's mean velocity change is zero. But the <em>squared</em> change does not cancel, and it grows in proportion to elapsed time. This is the signature of a diffusion process, like a drunkard's random walk, where the typical distance from the start grows as the square root of time. The <em>relaxation time</em> is how long it takes for these accumulated nudges to change a star's velocity by about as much as the velocity itself. After one relaxation time the star has, in effect, forgotten its original orbit.</p>
+  <p>In terms of scalings, up to a numerical factor of order one,</p>
+  \[ t_{\rm relax} \sim \frac{\sigma^3}{G^2\, m\, \rho\, \ln\Lambda}, \]
+  <p>where \(m\) is a typical stellar mass and \(\rho\) is the mass density of stars. The factor \(\ln\Lambda\) is the <em>Coulomb logarithm</em>, a slowly varying number that counts how many different distance scales contribute to the cumulative effect. It is the logarithm of the ratio of the largest to the smallest impact parameter that matter, and for galactic nuclei it typically lies between about 10 and 15. The message of the formula: dense systems of heavy stars with low speeds relax quickly. Hot, thin systems relax slowly.</p>
+
+  <h2>The collision time</h2>
+  <p>A genuine physical collision, in which two stars graze or hit one another, is a separate matter. Define the collision time by asking when a star should expect to meet one other star within a distance at which they touch:</p>
+  \[ n\,\Sigma\, v\, t_{\rm coll} = 1, \]
+  <p>with \(n\) the number of stars per unit volume, \(v\) the speed and \(\Sigma\) the cross-section. The cross-section is not just the geometric area of the stars: gravity pulls paths inward, an effect called <em>gravitational focusing</em>, which makes the target effectively bigger when speeds are low. Because stars are tiny compared with the distances between them, collisions are far rarer than distant nudges. Head-on collisions are rarer still. Even so, in the densest nuclei a star-star collision may shorten a star's life or strip its envelope.</p>
+
+  <h2>Putting the clocks side by side</h2>
+  <p>For ordinary galactic nuclei the ordering is</p>
+  \[ t_{\rm cross} \ll t_{\rm relax}, \qquad t_{\rm cross} \ll t_{\rm coll}. \]
+  <p>A star completes a great many orbits before the crowd has time to rearrange its orbit through nudges. That is why a nucleus can be treated, to a good approximation, as stars moving smoothly in a shared gravitational field, with relaxation acting as a slow correction on top. Whether the relaxation time is shorter than the age of the system decides if the cluster has had time to change its structure. In the nuclei targeted by LISA, relaxation times are generally much shorter than the age of the Universe, so the nudging has had ample time to work.</p>
+  <div class="callout">
+    <p>Relaxation is the engine of EMRI formation in a round nucleus. Without it, a star's closest approach to the hole never changes. With it, angular momentum random-walks, and occasionally a compact object is nudged onto an orbit that skims the hole.</p>
+  </div>
+
+  <h2>Simplifications and what comes next</h2>
+  <p>Estimates of relaxation near a massive black hole usually make three simplifying assumptions: the stars within the radius of influence form a spherical distribution; each star is treated as a single object, with encounters as the only way to change its angular momentum; and mass segregation, discussed in the final article of this set, is ignored. Inside the radius of influence, where stellar speeds are roughly the Keplerian speed around the hole, relaxation is a little faster toward the centre but changes only slowly with radius. Relaxation also does something else, subtler than scattering: it shares out energy between stars of different mass. That is the topic of the last article, Why heavy things sink.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

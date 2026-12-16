@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When does a fall become an EMRI? | GRA-WITTY</title>
+  <meta name="description" content="A compact object that dives toward a massive black hole can plunge in at once or spiral in gradually, and only the slow spiral makes a signal LISA can follow.">
+  <!-- gw:meta slug="when-does-a-fall-become-an-emri" title="When does a fall become an EMRI?" dek="A compact object that dives toward a massive black hole can plunge in at once or spiral in gradually, and only the slow spiral makes a signal LISA can follow." topic="Black holes" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Black holes &middot; 7 min read</span>
+    <h1>When does a fall become an EMRI?</h1>
+    <p class="dek">A compact object that dives toward a massive black hole can plunge in at once or spiral in gradually, and only the slow spiral makes a signal LISA can follow.</p>
+  </header>
+
+  <p>Not every star that falls toward a massive black hole becomes an extreme mass-ratio inspiral. Some plunge in a single pass. Some begin to spiral and are then scattered back to safety. Only a fraction complete a slow, many-orbit descent that a detector can follow. This article is about what separates those outcomes and why the answer shapes what LISA will hear. (For the basic picture of an EMRI, see the overview article on EMRIs; for how objects get near the hole at all, see <a href="./feeding-a-black-hole-the-loss-cone.html">Feeding a black hole: the loss cone</a>.)</p>
+
+  <h2>What we would like an EMRI to be</h2>
+  <p>The ideal case is a stellar-mass compact object that makes tens of thousands of orbits close to a massive black hole, radiating gravitational waves throughout, until it reaches the <em>last stable orbit</em>, the innermost circle on which it can orbit safely, and then plunges. Each orbit samples the geometry around the hole, so a long signal acts like a huge number of snapshots of spacetime. From it one can read off the masses, the spin of the big hole and the shape and tilt of the orbit, and test whether general relativity describes strong gravity correctly.</p>
+  <p>That requires a long stay in the detector's frequency band. LISA is sensitive to massive black holes from roughly ten thousand to ten million solar masses. Lighter holes give weak signals unless the source is very near; heavier ones have a last stable orbit at too low a frequency. For a non-spinning hole, the gravitational-wave frequency at the last stable orbit is</p>
+  \[ f_{\rm LSO} = \frac{c^{3}}{6^{3/2}\,\pi\, G M} \approx 4.4\ \text{kHz}\times\frac{M_\odot}{M}, \]
+  <p>so a million-solar-mass hole sits near 4 millihertz, well inside LISA's range. A spinning hole lets the small object get closer before plunging, which extends the reachable mass range toward much heavier holes.</p>
+
+  <h2>Bursts are not enough</h2>
+  <p>An object on a very eccentric orbit radiates mostly near pericentre, the closest point, so the signal arrives as a short burst once per orbit. If the orbital period is long, those bursts are weak and far apart, hard to search for, and easily lost in gaps in the data. Apart from objects in our own Galactic Centre, which are close enough to be caught as bursts, a detectable EMRI must radiate continuously. That points to an orbital frequency above roughly \(10^{-4}\) Hz, or a period shorter than about \(10^{4}\) seconds (a semi-major axis of the order of half an astronomical unit around a million-solar-mass hole). There is no sharp cutoff, only a gradual loss of sensitivity.</p>
+
+  <h2>Plunge, or inspiral?</h2>
+  <p>A <em>plunge</em> needs only one close pass: the object enters the loss cone and is swallowed. It leaves a brief signal at best. An <em>EMRI</em> is different. It needs a long series of passes at which gravitational waves carry off a little energy each time.</p>
+  <p>The catch is that the star is still sitting in a crowd. While it spirals, two-body encounters keep nudging its orbit. If relaxation changes the pericentre before gravitational waves have shrunk the orbit enough, the object is kicked back onto a wider, safer orbit, and the inspiral is cancelled. So the condition for a true EMRI is a race between two timescales:</p>
+  \[ t_{\rm GW} \lesssim (1-e)\, t_{\rm relax}. \]
+  <p>Here \(t_{\rm GW}\) is the time gravitational waves need to decay the orbit, \(e\) is its eccentricity (\(e\) near 1 means almost radial), and \(t_{\rm relax}\) is the relaxation time. The factor \(1-e\) appears because, for a very eccentric orbit, it takes only a small fractional change of angular momentum to change the pericentre significantly; a nearly radial orbit is easy to disturb. The inequality is a rule of thumb with an order-one constant in front, not an exact boundary.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 330" role="img" aria-labelledby="h1t h1d" width="640">
+      <title id="h1t">Capture paths in semi-major axis and eccentricity</title>
+      <desc id="h1d">A plot with semi-major axis on the horizontal axis and one minus eccentricity on the vertical axis. A shaded region at the lower left is where gravitational waves dominate. A path labelled plunge enters from the top right straight down to the bottom. A path labelled EMRI drifts to the left side, enters the shaded region at small a, then shrinks smoothly.</desc>
+      <rect width="640" height="330" fill="#1d1030" rx="12"/>
+      <line x1="70" y1="280" x2="600" y2="280" stroke="#b7aecb"/>
+      <line x1="70" y1="280" x2="70" y2="30" stroke="#b7aecb"/>
+      <text x="335" y="312" fill="#b7aecb" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">semi-major axis a (orbit size, larger to the right)</text>
+      <text x="22" y="155" fill="#b7aecb" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif" transform="rotate(-90 22 155)">1 &#8722; e (more eccentric is lower)</text>
+      <path d="M 70 280 L 70 200 Q 230 215 300 252 L 300 280 Z" fill="#6fd3ff" opacity="0.2"/>
+      <path d="M 70 200 Q 230 215 300 252 L 300 280" fill="none" stroke="#6fd3ff" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="245" y="250" fill="#6fd3ff" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">gravitational waves win</text>
+      <line x1="70" y1="262" x2="600" y2="262" stroke="#b88cff" stroke-width="1" stroke-dasharray="2 5" opacity="0.7"/>
+      <text x="600" y="256" fill="#b88cff" font-size="11" text-anchor="end" font-family="Montserrat, sans-serif">capture radius</text>
+      <polyline points="540,60 500,92 512,118 480,136 492,160 462,176 470,200 440,218 448,242 440,270" fill="none" stroke="#ece8f4" stroke-width="1.6"/>
+      <text x="600" y="50" fill="#ece8f4" font-size="12" text-anchor="end" font-family="Montserrat, sans-serif">plunge: mostly via high eccentricity</text>
+      <polyline points="340,120 320,134 328,150 300,160 306,176 270,184 250,196 210,206 180,222 140,236 110,246 90,260 80,275" fill="none" stroke="#b88cff" stroke-width="2.2"/>
+      <circle cx="340" cy="120" r="4" fill="#b88cff"/>
+      <text x="345" y="104" fill="#b88cff" font-size="12" text-anchor="end" font-family="Montserrat, sans-serif">EMRI path: starts just below a critical a</text>
+    </svg>
+    <figcaption>Figure 1. A schematic random walk in orbit size and eccentricity. Relaxation moves a star in jumps; most reach the capture radius in a single plunge. Those that wander into the shaded region at small orbit size, where gravitational-wave decay beats scattering, can spiral in gradually. (Schematic only; no scales are implied.)</figcaption>
+  </figure>
+
+  <p>Two features follow. First, there is a <em>critical orbit size</em> above which relaxation dominates the evolution and below which gravitational waves do. Second, relaxation changes the eccentricity much faster than the size of the orbit, by roughly a factor of \(1-e\) in time. So stars most easily reach the dangerous region by becoming highly eccentric, and mostly plunge. An EMRI typically begins on a wide orbit just inside the critical size and with a very high eccentricity, and hopes to avoid being kicked again. This is also why EMRIs are rarer than plunges, and why the zone near the hole becomes depleted of the objects that would have become EMRIs.</p>
+
+  <h2>What the signal looks like</h2>
+  <p>For a circular orbit, gravitational-wave decay is very sensitive to size: the inspiral time scales as the fourth power of the orbital radius. That steep dependence is why the boundary is sharp. Typical EMRIs are expected to enter the band with high eccentricity (a peak around 0.7 is often quoted for captures formed in place) and then circularise as they spiral. Over their last years they complete of the order of \(10^{4}\) to \(10^{5}\) cycles, so coherent tracking is possible, but an eccentric orbit radiates in thousands of harmonics, all of which must be modelled. Leaving some out biases the inferred parameters. Objects delivered by a different route, when a binary is pulled apart by the black hole (the Hills mechanism) and one member is captured, would start from tens to hundreds of astronomical units and reach the band almost circular.</p>
+
+  <h2>Two complications</h2>
+  <p><strong>Resonant relaxation.</strong> In a nearly Keplerian potential, orbits keep their orientation for many periods, so the tiny torques from neighbouring stars add up coherently rather than averaging out like a random walk. A very eccentric candidate spends most of its time far from the hole, where it feels the whole cusp, and so can have its angular momentum changed fast. <em>Scalar</em> resonant relaxation changes the size of the angular momentum, which can push a nearly radial orbit toward a gentler one, or fling a candidate toward a plunge. <em>Vector</em> resonant relaxation changes only its direction. When the potential departs from Keplerian, orbits precess in rosettes, the coherence is washed out, and the effect weakens.</p>
+  <p><strong>Strong mass segregation.</strong> For stars all of one mass, the classic Bahcall-Wolf cusp describes a steady state, with stellar density rising steeply toward the hole as roughly a power law. When a heavy species, such as black holes, shares the nucleus with lighter stars, there are two kinds of steady state. If heavy objects interact mainly with the light majority, segregation is weak and the cusp resembles Bahcall-Wolf. If instead they mostly scatter off one another, they pile up toward the centre in a much steeper cusp. This was worked out by Alexander and Hopman. Which regime a given nucleus is in changes the EMRI rate, and when the central black hole is lighter than about ten thousand solar masses, the same events become intermediate-mass-ratio inspirals instead.</p>
+
+  <h2>Hearing them with LISA</h2>
+  <p>Detecting these signals will be a challenge in its own right. LISA, three spacecraft linked by lasers and trailing Earth around the Sun, is planned for the mid-2030s. It will record many kinds of source at once: massive black hole mergers, EMRIs and vast numbers of compact binaries in our Galaxy, all overlapping in time and frequency. Because the right template must be chosen for each kind of signal, the plan is a <em>global fit</em>, in which every source and the underlying population are modelled together. That is a research programme of its own, running for years.</p>
+
+  <h2>Outlook</h2>
+  <p>An EMRI is not simply a star that fell in. It is a star that fell in the right way, with enough to spare against a crowd that keeps trying to push it back. The same dynamics that make rates uncertain make each detection informative: every EMRI will tell us how often nature wins that race, and in doing so say something about the stellar cusp, the dark remnants and the history of the black hole at the centre.</p>
+
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

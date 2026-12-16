@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Well Can We Measure a Merger? | GRA-WITTY</title>
+  <meta name="description" content="The masses, spins and distance of a merging binary are estimated with template banks and Bayesian inference, and the Fisher matrix gives a quick forecast of the uncertainty.">
+  <!-- gw:meta slug="how-well-can-we-measure-a-merger" title="How Well Can We Measure a Merger?" dek="The masses, spins and distance of a merging binary are estimated with template banks and Bayesian inference, and the Fisher matrix gives a quick forecast of the uncertainty." topic="Data analysis" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Data analysis &middot; 7 min read</span>
+    <h1>How Well Can We Measure a Merger?</h1>
+    <p class="dek">The masses, spins and distance of a merging binary are estimated with template banks and Bayesian inference, and the Fisher matrix gives a quick forecast of the uncertainty.</p>
+  </header>
+    <p>When a detector registers a merger, the first question is "is it real?" The second, and the one that produces the science, is "what is it?" How heavy are the two objects, how fast do they spin, how far away are they, and in which direction? The answer is never a single number but a number with an honest uncertainty. This article follows how those answers are built, from the long list of unknowns to a quick forecast of how well they can be pinned down. It assumes you have met <a href="./matched-filtering.html">matched filtering</a> and <a href="./bayes-and-parameter-estimation.html">Bayesian reasoning</a>, and concentrates on how they are put to work for merging compact binaries.</p>
+
+  <h2>Fifteen unknowns, two kinds</h2>
+  <p>A merger of two black holes or neutron stars (a <em>compact binary coalescence</em>) is described by about fifteen parameters: the two masses, six numbers for the two spins, the distance, the sky position (two angles), the tilt of the orbit relative to us, a wave polarization angle, the arrival time and the orbital phase at that time.</p>
+  <p>It helps to sort them into two groups.</p>
+  <ul>
+    <li><strong>Intrinsic parameters</strong> belong to the binary itself: the masses, the spins, and the eccentricity of the orbit if it is not circular. They set the shape of the waveform.</li>
+    <li><strong>Extrinsic parameters</strong> depend on where we are standing: sky position, polarization angle, distance, the inclination of the orbit towards us, and the time and phase of the merger. They mostly change how loud the signal is, when it arrives and how it is split between polarizations, rather than the underlying pattern.</li>
+  </ul>
+  <p>This division matters because it lets us search smartly. Extrinsic parameters can largely be dealt with by calculation, which leaves only the intrinsic ones to be searched by brute force.</p>
+
+  <h2>A bank of templates</h2>
+  <p>For the intrinsic parameters, no formula picks the answer out of the data. Instead we build a <em>template bank</em>: a large collection of model waveforms laid out over the allowed range of masses and spins, spaced closely enough that any real signal lies near at least one of them. Each template is passed over the data, as in matched filtering, and the one that fits best is the leading guess.</p>
+  <p>A bank is only as good as the waveform model behind it. Each model has a range where it was built and tested, for example a limit on the masses or spins, or whether it includes spin at all, or the extra "higher harmonics" in the wave. A good habit is to check the original paper of a waveform model for its stated range. Using a model outside it can bias the answers.</p>
+  <p>Accurate waveforms are also where much of the search power comes from. A ground-based detector can follow a binary through of order ten thousand cycles of the wave. Following a signal coherently across \(N_c\) cycles improves the effective amplitude gain by roughly \(\sqrt{N_c}\), up to about a hundred. Since a wave's amplitude falls off as \(1/r\) with distance, a hundred-fold gain in amplitude can extend the reach by about a hundred-fold in distance. That is possible only if the template tracks the true phase to a small fraction of a cycle, which demands precise models of the inspiral.</p>
+
+  <h2>Taking out phase, amplitude and time for free</h2>
+  <p>Even among the extrinsic parameters, a few can be handled almost for nothing. The arrival time is found by working in the frequency domain, where a single inverse Fourier transform produces the match for every possible time shift at once.</p>
+  <p>The phase is cleverer. Suppose the true signal has an unknown overall phase. We can make two templates, \(h_P\) and \(h_Q\), that differ by a quarter-cycle phase shift and so are orthogonal, meaning \((h_P|h_Q)=0\) in the usual noise-weighted inner product. Matched-filtering the data \(s\) against both and combining them,</p>
+  \[ \rho^2 = (s|h_P)^2 + (s|h_Q)^2, \]
+  <p>gives a statistic that no longer depends on the unknown phase, while also absorbing the overall amplitude. When the data contain only noise, \(\rho\) follows a Rayleigh-like distribution, and that known behaviour is what lets us set a threshold for how large \(\rho\) must be to count. Distance enters only as an overall factor that scales the signal-to-noise ratio as \(1/r\), so it too can be left out of the search and recovered afterwards.</p>
+  <p>The full algebra is omitted here; the point is the structure: maximise analytically over what you can, search by templates over what you cannot.</p>
+
+  <h2>From a best guess to an uncertainty</h2>
+  <p>After a detection, the full question is Bayesian. With stationary Gaussian noise the likelihood, the probability of the data \(s\) given parameters \(\theta\), takes a simple form up to constants,</p>
+  \[ \mathcal{L}(\theta) \propto \exp\!\Big[(s|h(\theta)) - \tfrac12 (h(\theta)|h(\theta))\Big]. \]
+  <p>Multiply by the prior to get the posterior, a probability landscape over fifteen dimensions. That landscape is awkward to look at, so it is summarised by <em>estimators</em>, rules that turn the data into a single best value. Desirable estimators are consistent (they home in on the truth with more data), unbiased, efficient (small scatter) and robust against mistakes in the noise model.</p>
+  <p>With a flat prior, the posterior peak coincides with the <em>maximum-likelihood</em> estimate, and the geometry is neat. The family of possible waveforms forms a curved surface, the data \(s\) sit slightly off it because of noise, and the maximum-likelihood point is the nearest point on that surface. This is exactly matched filtering restated: the best parameters are those that maximise the signal-to-noise ratio. With a non-flat prior the peak moves. The alternative summary, the <em>posterior mean</em>, has a clear meaning across many repeated experiments and minimises the average error, but requires integrating over all fifteen dimensions, which is expensive.</p>
+
+  <h2>The Fisher matrix: a forecast</h2>
+  <p>Sometimes you do not want the full machinery, just an estimate of how well a signal could be measured. If the signal is loud, the posterior peak is sharp, and near the peak its logarithm is well approximated by a quadratic. The curvature of that quadratic is the <em>Fisher information matrix</em>,</p>
+  \[ \Gamma_{ij} = \big(\partial_i h \,\big|\, \partial_j h\big), \]
+  <p>built from how rapidly the waveform changes as each parameter is nudged. Its inverse gives the covariance, the expected spreads and correlations of the errors:</p>
+  \[ \Sigma = \Gamma^{-1}, \qquad \sigma_i = \sqrt{\Sigma_{ii}}. \]
+  <p>The intuition is clean. If changing a parameter alters the waveform a lot, the data can tell neighbouring values apart and the error is small. If two parameters alter the waveform in similar ways, their effects can be traded against each other, and the errors are large and correlated. A familiar example from the wider literature is that the distance and the inclination of the orbit are hard to separate, because both change the loudness.</p>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="A tilted ellipse in a plane of two parameters, with its centre marked as the best estimate. The long axis points diagonally, showing that the two parameters are correlated. A broader dashed ellipse shows a lower-signal-to-noise case." style="background:#1d1030;border-radius:12px">
+      <g font-family="Montserrat,sans-serif" font-size="12" fill="#ece8f4">
+        <line x1="90" y1="250" x2="590" y2="250" stroke="#ffffff" stroke-opacity=".4"/>
+        <line x1="90" y1="250" x2="90" y2="30" stroke="#ffffff" stroke-opacity=".4"/>
+        <text x="340" y="282" text-anchor="middle">parameter A</text>
+        <text x="30" y="140" transform="rotate(-90 30 140)" text-anchor="middle">parameter B</text>
+        <g transform="translate(340 140) rotate(-35)">
+          <ellipse rx="190" ry="55" fill="none" stroke="#b88cff" stroke-dasharray="6 4" stroke-width="1.5"/>
+          <ellipse rx="95" ry="27" fill="#6fd3ff" fill-opacity=".25" stroke="#6fd3ff" stroke-width="2"/>
+        </g>
+        <circle cx="340" cy="140" r="4" fill="#ece8f4"/>
+        <text x="350" y="160" font-size="11">best estimate</text>
+        <text x="470" y="60" fill="#b88cff" font-size="11">quieter signal: wider region</text>
+        <text x="215" y="215" fill="#6fd3ff" font-size="11">louder signal</text>
+      </g>
+    </svg>
+    <figcaption>A schematic Fisher-matrix error region for two parameters. The ellipse is tilted because the parameters are correlated, so measuring A badly means measuring B badly in a linked way. A louder signal shrinks the region; a quieter one inflates it. The shapes are illustrative.</figcaption>
+  </figure>
+  <p>The approximation has limits. It holds at high signal-to-noise ratio, as expected for some massive black hole mergers seen by a space-based detector like LISA. At the modest signal-to-noise ratios of typical ground-based detections, the true posterior can be lopsided, multi-peaked or cut off by the edges of the allowed range, and the Fisher forecast can then be misleading. In those cases the full Bayesian calculation, usually by stochastic sampling, is the right tool.</p>
+  <div class="callout"><p>Template banks find the signal and cut the unknowns down; Bayesian inference gives the honest answer; the Fisher matrix gives a fast forecast of what that answer will look like, as long as the signal is loud.</p></div>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

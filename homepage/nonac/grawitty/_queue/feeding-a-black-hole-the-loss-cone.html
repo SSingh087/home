@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feeding a black hole: the loss cone | GRA-WITTY</title>
+  <meta name="description" content="Only stars on very particular orbits ever reach a galaxy's central black hole, and how quickly the supply is refilled decides how often they do.">
+  <!-- gw:meta slug="feeding-a-black-hole-the-loss-cone" title="Feeding a black hole: the loss cone" dek="Only stars on very particular orbits ever reach a galaxy's central black hole, and how quickly the supply is refilled decides how often they do." topic="Black holes" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Black holes &middot; 6 min read</span>
+    <h1>Feeding a black hole: the loss cone</h1>
+    <p class="dek">Only stars on very particular orbits ever reach a galaxy's central black hole, and how quickly the supply is refilled decides how often they do.</p>
+  </header>
+
+  <p>A massive black hole sits in a crowd. In the nucleus of a galaxy, tens of millions of stars may orbit within a few parsecs of it, and yet the hole is a tiny target. Almost every star simply swings around it and goes on its way. The few that are consumed, torn apart or slowly spiralled in are the ones that feed the black hole and, in the case of compact objects, produce the gravitational-wave signals called EMRIs. Understanding which stars those are, and how fast new ones arrive, is a problem of stellar dynamics, and it turns out to be a surprisingly subtle one.</p>
+
+  <h2>A tiny target in a big crowd</h2>
+  <p>Stars in a nucleus rarely collide, but they do tug on one another. Each close pass changes a star's velocity a little. Over many orbits those small kicks add up, and the time needed for them to change a star's velocity by about as much as the velocity itself is the <em>relaxation time</em>. It is usually written as a number of orbital periods (the <em>dynamical time</em>, \(t_{\rm dyn}\), roughly the time for one orbit):</p>
+  \[ t_{\rm relax} \sim \frac{t_{\rm dyn}}{\theta_d^{2}} . \]
+  <p>Here \(\theta_d\) is the <em>diffusion angle</em>: the typical amount by which the direction of a star's velocity wanders during one orbit. Rearranged, \(\theta_d \sim \sqrt{t_{\rm dyn}/t_{\rm relax}}\). If relaxation is slow, the angle is small, and a star's path barely changes from one orbit to the next. The star performs a random walk in direction, taking many tiny steps.</p>
+
+  <h2>The loss cone</h2>
+  <p>Now picture the black hole as a sink with a capture radius \(r_t\). For a star that would be its tidal radius, where the hole's tides tear it apart. For a stellar-mass black hole, neutron star or white dwarf there is no tearing; the relevant radius is a few times the hole's Schwarzschild radius, where the object is simply swallowed or is dragged into a gravitational-wave-driven inspiral. In either case, an orbit whose closest approach (<em>pericentre</em>) \(r_p\) is smaller than \(r_t\) is lost to the system.</p>
+  <p>What matters is the star's angular momentum. A nearly circular orbit has a lot of it, a nearly radial one very little, and it is the nearly radial ones that plunge close to the hole. In velocity space, the set of directions that lead to \(r_p < r_t\) forms a narrow cone around the radial direction. This is the <strong>loss cone</strong>. For a star at distance \(r\) from a hole of mass \(M\), conservation of angular momentum gives a cone of half-angle roughly</p>
+  \[ \theta_{\rm lc} \sim \sqrt{\frac{r_t}{r}} , \]
+  <p>which is small whenever the star is far from the capture radius. The cone is wider for bigger black holes, because \(r_t\) grows with the hole and so does the region it dominates, the <em>radius of influence</em> \(r_h\) inside which the hole's gravity controls stellar motion.</p>
+
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-labelledby="g1t g1d" width="640">
+      <title id="g1t">The loss cone in velocity space</title>
+      <desc id="g1d">A star at a distance from the black hole has a velocity vector. A narrow cone of directions around the line to the hole leads to capture. A random-walk path in direction can enter the cone.</desc>
+      <rect width="640" height="300" fill="#1d1030" rx="12"/>
+      <circle cx="90" cy="150" r="16" fill="#000" stroke="#ece8f4" stroke-width="1.5"/>
+      <text x="90" y="190" fill="#ece8f4" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">black hole</text>
+      <circle cx="400" cy="150" r="6" fill="#6fd3ff"/>
+      <text x="400" y="178" fill="#6fd3ff" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">star</text>
+      <path d="M 400 150 L 110 120 L 110 180 Z" fill="#b88cff" opacity="0.28" stroke="#b88cff" stroke-width="1.5"/>
+      <text x="215" y="153" fill="#ece8f4" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">loss cone</text>
+            <text x="330" y="140" fill="#ece8f4" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">&#952;<tspan font-size="9" dy="3">lc</tspan></text>
+      <path d="M 400 150 L 560 40" stroke="#6fd3ff" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <polyline points="560,40 548,66 570,84 556,108 574,128 552,150 566,168 540,186 548,204 520,214 522,232" fill="none" stroke="#6fd3ff" stroke-width="1.6" opacity="0.8"/>
+      <text x="560" y="26" fill="#6fd3ff" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">velocity direction</text>
+      <text x="560" y="258" fill="#b7aecb" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">wanders in small steps</text>
+      <text x="320" y="284" fill="#b7aecb" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">Schematic, not to scale; the real cone is far narrower than drawn</text>
+    </svg>
+    <figcaption>Figure 1. A star whose velocity points inside the loss cone will pass closer to the black hole than the capture radius. Two-body encounters make the direction of that velocity wander slowly, so stars drift in and out of the cone.</figcaption>
+  </figure>
+
+  <h2>Two regimes: a full cone and an empty one</h2>
+  <p>The loss cone is emptied each time a star inside it is consumed, which takes about one orbit. It is refilled only if encounters scatter other stars into it. Comparing the two angles tells us which wins.</p>
+  <p>If \(\theta_d \gtrsim \theta_{\rm lc}\), a star can wander across the cone in a single orbit and get captured or not at random. Stars are resupplied as fast as they are eaten, and the loss cone is effectively <em>full</em>. If \(\theta_d \ll \theta_{\rm lc}\), the star would have to creep into the cone across many orbits, but once inside it is gone within one. The cone is <em>empty</em>, depleted in stars, and the capture rate is limited by how slowly relaxation can feed it.</p>
+  <p>Because the diffusion angle depends on distance from the hole, the regime changes with radius. Far out the cone is narrow but relaxation is slow; close in the cone is wide. This gives a transition radius, and the captured stars come mostly from around it, not from the very centre.</p>
+
+  <div class="callout">
+    <p><strong>Why it is angular momentum, not distance.</strong> A star can be near the hole in position and still never be captured, if it carries too much angular momentum. Getting captured means losing nearly all of one's sideways motion, which is why the problem lives in the space of energy and angular momentum rather than in ordinary space.</p>
+  </div>
+
+  <h2>What a real nucleus adds</h2>
+  <p>The picture above assumes a spherical cluster of equal-mass stars. Real nuclei are messier, and the complications matter.</p>
+  <p><strong>Mass segregation.</strong> Encounters push heavier objects, such as stellar-mass black holes, toward the centre while lighter stars move outward. A nucleus therefore may hold a dense central population of dark remnants, exactly the objects that make EMRIs. How strongly this happens changes the supply.</p>
+  <p><strong>Not every infall counts.</strong> A compact object slowly spiralling in still feels the same encounters. It can be kicked onto a safer, wider orbit and escape its fate, so "inside the loss cone" is not a clean yes-or-no. General relativity, which changes how orbits precess, and a coherent form of relaxation we meet in the companion article blur the definition further.</p>
+  <p><strong>The hole is a sink.</strong> Stars near the black hole are being removed all the time, so the region can be depleted. Nuclei that are slightly lopsided rather than spherical can keep feeding the loss cone, because chaotic orbits wander into it without needing relaxation, and that supply may matter for how black holes grow.</p>
+  <p><strong>Extreme conditions.</strong> Close to the hole, densities approach a million solar masses per cubic parsec and the stars move fast. Close encounters, collisions, gas, and the slow growth of the black hole itself, which stretches stellar orbits outward, all play a role.</p>
+
+  <h2>Why the rate is so uncertain</h2>
+  <p>Predicted EMRI rates for a given galaxy differ by orders of magnitude between studies. This is not carelessness. Each ingredient above, how steep the central stellar cusp is, how many black holes have segregated inward, how the loss cone is defined once relaxation and relativity both act, can be switched on or off, and each choice moves the answer by a large factor. Monte Carlo simulations of nuclei exist, but they typically cannot follow direct plunges and the combined action of gravitational-wave emission and relaxation on short timescales, which is where the details matter most.</p>
+  <p>Observation does not yet constrain this. The dark remnants near our own Galactic Centre are too faint and crowded to count directly, though their gravity subtly perturbs the orbits of the nearby S-stars, a possible future probe. Meanwhile, the answer matters directly: it sets how many EMRIs a detector like LISA should expect, and it feeds back into how massive black holes grow.</p>
+
+  <h2>What to take away</h2>
+  <p>The loss cone turns a messy many-body problem into one clean question: how quickly does gentle, random scattering refill the narrow set of orbits that lead into the hole? The answer is "slowly, and by an amount that depends on everything else in the nucleus." That is why EMRIs are as much a test of our understanding of galactic centres as they are of gravity itself. The companion article, When does a fall become an EMRI?, asks which of the captured objects actually spiral in gradually.</p>
+
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

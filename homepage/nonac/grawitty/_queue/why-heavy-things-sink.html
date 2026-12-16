@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why heavy things sink | GRA-WITTY</title>
+  <meta name="description" content="Dynamical friction and mass segregation pull heavy stars and black holes toward the centre of a galaxy, shaping the crowd around a massive black hole.">
+  <!-- gw:meta slug="why-heavy-things-sink" title="Why heavy things sink" dek="Dynamical friction and mass segregation pull heavy stars and black holes toward the centre of a galaxy, shaping the crowd around a massive black hole." topic="Black holes" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Black holes &middot; 6 min read</span>
+    <h1>Why heavy things sink</h1>
+    <p class="dek">Dynamical friction and mass segregation pull heavy stars and black holes toward the centre of a galaxy, shaping the crowd around a massive black hole.</p>
+  </header>
+    <p>If you drop a pebble and a feather in air, they fall at different rates. In a star cluster something like the reverse happens: given enough time, the heavy objects drift toward the centre while the light ones are pushed outward. This sorting by mass shapes the stars around a massive black hole, and it decides how many compact objects are on hand to become EMRIs.</p>
+
+  <h2>A heavy body in a light crowd</h2>
+  <p>Imagine a stellar-mass black hole, perhaps ten to twenty times heavier than a typical star, moving through a smooth sea of lighter stars. As it passes, each light star is tugged toward it. The result is a slight excess of stars gathering behind the heavy body, in its wake, much as a boat leaves a wake in water. The wake pulls back on the body. Its direction of motion barely changes, but its speed drops. This drag is called <em>dynamical friction</em>, and it was worked out by Subrahmanyan Chandrasekhar.</p>
+  <p>The strength of the drag grows with the heavy body's mass and with the density of the surrounding stars, and it is stronger for slower motion. Its time scale is shorter than the ordinary relaxation time of the crowd by roughly the ratio of the average stellar mass to the heavy body's mass. For a stellar-mass black hole among ordinary stars, that is ten to twenty times faster. The heavy body loses orbital energy and sinks.</p>
+
+  <h2>Equipartition: why heavy things sink</h2>
+  <p>There is a second way to see the same effect. When stars exchange energy through repeated encounters, the exchange tends to even out the energy per particle, a state called <em>equipartition</em>. A heavy star and a light star with the same energy move at very different speeds, with the heavy one slower. Starting from a common speed instead, the heavy ones carry more kinetic energy. Encounters therefore move energy from heavy bodies to light ones. Having lost energy, a heavy body falls into a tighter orbit, nearer the centre, while the light stars, which gained energy, move outward. This is <em>mass segregation</em>.</p>
+  <p>It is observed, not merely predicted: in the Orion Nebula Cluster, for example, the fraction of stars above about five solar masses rises toward the centre.</p>
+
+  <h2>A cusp around the black hole</h2>
+  <p>In a nucleus, the massive black hole sits at the bottom of this sorting. Early on, Peebles proposed that such a cluster could settle into a steady state, but near the hole stars are removed. They are torn apart at the tidal radius, swallowed, or destroyed in collisions, so the true state cannot be perfectly thermal. In 1976, John Bahcall and Randall Wolf solved the problem for a cluster of equal-mass stars with the hole as a sink. They found that the stars settle into a power-law <em>cusp</em>,</p>
+  \[ \rho(r) \propto r^{-7/4}, \]
+  <p>for distances well inside the radius of influence and well outside the radius where stars are lost. Density rises steeply toward the centre, with a slope of \(-1.75\), and the stars have no preferred direction of motion. This number has become the standard input to many analytic estimates of EMRI rates.</p>
+  <figure>
+    <svg viewBox="0 0 640 320" role="img" aria-labelledby="c1t c1d" width="640">
+<title id="c1t">A density cusp around a massive black hole</title><desc id="c1d">On a log-log plot, stellar density rises steeply toward the centre as a straight line of slope minus 7 over 4 inside the radius of influence, and flattens outside it.</desc>
+<rect width="640" height="320" fill="#1d1030" rx="12"/>
+<line x1="70" y1="260" x2="600" y2="260" stroke="#b7aecb" stroke-width="1.2"/>
+<line x1="70" y1="40" x2="70" y2="260" stroke="#b7aecb" stroke-width="1.2"/>
+<path d="M 90 60 L 380 200 Q 440 225 520 232 L 590 235" fill="none" stroke="#b88cff" stroke-width="2.6"/>
+<path d="M 90 60 L 380 200" fill="none" stroke="#6fd3ff" stroke-width="0"/>
+<line x1="380" y1="40" x2="380" y2="260" stroke="#6fd3ff" stroke-dasharray="4 5" stroke-width="1.2"/>
+<text x="380" y="282" fill="#6fd3ff" font-size="13" text-anchor="middle" font-family="Montserrat, sans-serif">r_h (radius of influence)</text><text x="335" y="300" fill="#b7aecb" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">distance from the black hole, r (log scale)</text><text transform="rotate(-90 30 150)" x="30" y="150" fill="#b7aecb" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">density (log)</text><text x="210" y="95" fill="#b88cff" font-size="14" text-anchor="start" font-family="Montserrat, sans-serif">slope -7/4 on this log-log plot</text><text x="520" y="215" fill="#b7aecb" font-size="12" text-anchor="middle" font-family="Montserrat, sans-serif">flatter outside</text><text x="90" y="252" fill="#b7aecb" font-size="11" text-anchor="start" font-family="Montserrat, sans-serif">inner edge set by tidal and plunge losses</text>
+</svg>
+    <figcaption>Figure 1. Sketch of a Bahcall-Wolf cusp: the density of stars rises as a power law toward the black hole inside its radius of influence. Schematic, with no values on the axes.</figcaption>
+  </figure>
+
+  <h2>More than one kind of object</h2>
+  <p>A real nucleus holds many components at once: ordinary stars, massive stars, white dwarfs, neutron stars and stellar-mass black holes. Each has its own mass, so the sorting is more intricate. Simulations distinguish two regimes. In <em>weak segregation</em>, the heavy objects are few, and they sink mainly by exchanging energy with the far more numerous light stars. In <em>strong segregation</em>, the heavy objects are numerous enough to dominate the central cusp, and they exchange energy chiefly with each other. The density of the cusp then climbs faster toward the centre. Which regime a given galaxy is in depends on how many heavy remnants it holds, and that in turn changes the number of EMRIs it produces. Quoted cusp slopes in the range of roughly 1.75 to 2.1 reflect this range of situations.</p>
+  <p>Over billions of years, the black hole itself modifies the picture. Stars lost to tidal disruptions and EMRIs, and gravitational interactions among those that remain, heat the cluster and make it slowly expand. In one multi-component model evolved for ten billion years, the overall density is little changed except within about a tenth of a parsec of the hole, where stellar-mass black holes come to dominate.</p>
+
+  <h2>Why it matters for EMRIs</h2>
+  <p>A compact object can only spiral into a massive black hole if it first reaches an orbit that passes very near it. Relaxation supplies the nudges, and mass segregation concentrates compact remnants where nudges matter. The nucleus must also be <em>relaxed</em>, meaning its relaxation time is shorter than its age, so that such orbits are continually replenished. The count of EMRIs, and so what LISA might detect, therefore depends on the black hole's surroundings, and measuring them would in turn teach us about how galactic nuclei evolved.</p>
+  <div class="callout">
+    <p>Mass segregation is a slow outcome of crowding and gravity. It does not need any extra force, only time and many small exchanges of energy.</p>
+  </div>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

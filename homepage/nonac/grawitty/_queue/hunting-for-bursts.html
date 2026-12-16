@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunting for Bursts When You Have No Template | GRA-WITTY</title>
+  <meta name="description" content="Some gravitational-wave signals have no known shape, so searches look for unexpected excess power and then prove it is real by demanding agreement between detectors.">
+  <!-- gw:meta slug="hunting-for-bursts" title="Hunting for Bursts When You Have No Template" dek="Some gravitational-wave signals have no known shape, so searches look for unexpected excess power and then prove it is real by demanding agreement between detectors." topic="Data analysis" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Data analysis &middot; 6 min read</span>
+    <h1>Hunting for Bursts When You Have No Template</h1>
+    <p class="dek">Some gravitational-wave signals have no known shape, so searches look for unexpected excess power and then prove it is real by demanding agreement between detectors.</p>
+  </header>
+  <p>Matched filtering works because we know what we are looking for. A merging pair of black holes follows a waveform that general relativity predicts, so we can slide a copy of it along the data and see where it fits. But some of the most interesting events may not come with a recipe. A collapsing massive star, the violent final moment of two neutron stars, or something nobody has thought of yet could produce a brief, loud ripple whose shape we cannot compute reliably. These are called <em>bursts</em>: signals lasting from a fraction of a millisecond to about a second, spread over a broad range of frequencies.</p>
+  <p>This article is about how to look for such signals, and, just as importantly, how to convince yourself that what you found is not a trick of the detector.</p>
+
+  <h2>What a burst looks like, roughly</h2>
+  <p>Even without an exact waveform, we can say something about the spectrum. If a burst lasts for a time \(\tau_g\), its energy is spread over frequencies up to about \(1/\tau_g\). A shorter burst is therefore a broader one, in the same way that a sharp clap contains many more pitches than a long hum.</p>
+  <p>A convenient stand-in for a real burst is the <em>sine-Gaussian</em>: a sine wave of frequency \(f_0\) whose size is wrapped in a bell-shaped envelope of duration \(\tau_g\),</p>
+  \[ h(t) = h_0 \sin(2\pi f_0 t)\, e^{-t^2/\tau_g^2}. \]
+  <p>Its Fourier transform, which tells us how much of the signal sits at each frequency, is itself a bell-shaped bump centred on \(f_0\). The bump has a width of order \(1/(\pi\tau_g)\), and a height of order \(h_0\tau_g\). The ratio of the width to \(f_0\) is therefore of order \(1/(\pi f_0\tau_g)\). A burst containing many oscillations is concentrated near one frequency, while one containing only a cycle or two is smeared across a wide band. This is a model, not a prediction: real bursts are expected to look different, and a detector that covers a wide range of frequencies is sensitive to those differences in a way that a narrow-band one is not.</p>
+
+  <h2>Looking at time and frequency together</h2>
+  <p>A single Fourier transform of a whole stretch of data tells you which frequencies were present but not when. For a transient, the "when" is the whole point. The remedy is to cut the data into consecutive segments of length \(\Delta T\), Fourier-transform each one, and stack the results. The outcome is a <em>spectrogram</em>: time along one axis, frequency along the other, and the power in each cell shown by colour or brightness.</p>
+  <p>There is a trade-off built into this. A segment of length \(\Delta T\) can only resolve frequencies to about \(1/\Delta T\). Short segments give good timing but blurry frequency, and long ones the reverse. You choose a segment length that suits the kind of burst you hope to find.</p>
+  <figure>
+    <svg viewBox="0 0 640 300" role="img" aria-label="A spectrogram with time on the horizontal axis and frequency on the vertical axis. Most cells are dark, one compact bright patch marks a burst, and a tall thin bright stripe marks a glitch." style="background:#1d1030;border-radius:12px">
+      <g font-family="Montserrat,sans-serif" font-size="12" fill="#ece8f4">
+        <text x="40" y="22">Schematic spectrogram</text>
+        <rect x="60" y="34" width="520" height="220" fill="#2a1a45" stroke="#ffffff" stroke-opacity=".25"/>
+        <rect x="330" y="120" width="44" height="44" fill="#6fd3ff" fill-opacity=".85"/>
+        <rect x="322" y="112" width="60" height="60" fill="#6fd3ff" fill-opacity=".25"/>
+        <rect x="170" y="34" width="10" height="220" fill="#b88cff" fill-opacity=".8"/>
+        <rect x="60" y="200" width="520" height="8" fill="#b88cff" fill-opacity=".35"/>
+        <text x="352" y="188" text-anchor="middle">burst</text>
+        <text x="175" y="272" text-anchor="middle">glitch</text>
+        <text x="500" y="196" text-anchor="middle" fill="#b7aecb" font-size="11">steady line</text>
+        <text x="320" y="292" text-anchor="middle">time</text>
+        <text x="18" y="150" transform="rotate(-90 18 150)" text-anchor="middle">frequency</text>
+      </g>
+    </svg>
+    <figcaption>A made-up spectrogram. A compact bright patch is a candidate burst. A thin stripe covering all frequencies at one instant is typical of an instrumental glitch, and a thin horizontal band is a steady line such as mains-power interference, which can be notched out. Brightness stands for power.</figcaption>
+  </figure>
+
+  <h2>The excess-power idea</h2>
+  <p>If you do not know the waveform, you can still ask a blunt question: is there more power in this region of the time-frequency map than noise alone would put there? The recipe is simple. Pick a duration \(\Delta T\) and a frequency band from \(f_1\) to \(f_2\). For every start time, add up the power in the Fourier modes inside that band, dividing each by the detector's noise level at that frequency so that noisy frequencies count for less:</p>
+  \[ \epsilon = \sum_{k=k_1}^{k_2} \frac{|s_k|^2}{S_n(f_k)}. \]
+  <p>Here \(s_k\) are the Fourier components of the data, \(S_n\) is the noise power spectral density, and the sum runs over the modes in the chosen band. Whenever \(\epsilon\) rises above a threshold, record an event. In practice one repeats this for many choices of duration and band.</p>
+  <p>This is deliberately less sensitive than matched filtering, which uses everything you know. What you gain is robustness: it can catch signals of unknown shape, including exotic ones nobody predicted.</p>
+  <div class="callout"><p>The price of not knowing the waveform is sensitivity. The price of a loose search is false alarms. Most of the craft in burst searches goes into controlling the second without giving up too much of the first.</p></div>
+
+  <h2>Glitches, and why one detector is not enough</h2>
+  <p>Real detectors are not perfectly Gaussian. Something as ordinary as a small knock, or material slowly shifting under strain, can deposit a short burst of excess power that looks much like a signal. These are called <em>glitches</em>. A single-detector excess-power peak therefore proves very little.</p>
+  <p>Even for ideal Gaussian noise, the numbers are demanding. A detector sampled thousands of times a second produces an enormous number of effectively independent time bins in a year, so even rare noise fluctuations will happen many times. A threshold on the amplitude signal-to-noise ratio of around 6 is the sort of level needed to keep false alarms to a few per run in Gaussian noise. Glitches do not obey Gaussian statistics at all, which is why a second line of defence is needed.</p>
+
+  <h2>Demanding coincidence</h2>
+  <p>The second line of defence is to require that two or more widely separated detectors both see something at nearly the same time. Their local disturbances should be unrelated, while a gravitational wave passes through all of them. Several checks are applied.</p>
+  <ul>
+    <li><strong>Timing.</strong> A wave takes time to travel between sites, at most the separation divided by the speed of light. Each detector also has some timing uncertainty, \(\sigma_1\) and \(\sigma_2\), which combine as \(\sqrt{\sigma_1^2+\sigma_2^2}\). Events are accepted when \(|t_1-t_2| \le D/c + k\sqrt{\sigma_1^2+\sigma_2^2}\), with \(k\) often taken as 3. For detectors a continent apart, this window comes to tens of milliseconds at most.</li>
+    <li><strong>Orientation.</strong> Each detector responds differently to the two polarizations depending on its alignment. If one detector is nearly blind to a polarization the other sees well, the pair loses information. Similar alignment makes the comparison cleaner.</li>
+    <li><strong>Energy.</strong> For a strong signal, two similarly oriented detectors should see comparable energy. Wildly different energies suggest an accidental match. At low signal-to-noise, noise fluctuations blur this test.</li>
+    <li><strong>Waveform.</strong> Broadband detectors record detail, so one can check that the time-frequency regions overlap: the frequency range excited in one should be close to that in the other.</li>
+  </ul>
+
+  <h2>How often would chance fool us? Slide the data</h2>
+  <p>Even after all that, some accidental coincidences will survive. To know how many, we need an estimate of the <em>background</em>: the rate of fake events. We cannot switch off gravitational waves, but we can break the link between the detectors. Take one detector's data stream and shift it in time relative to the other by an amount much longer than the coincidence window, a few seconds for bursts, and run the whole coincidence analysis again. A real signal now lines up with nothing, so every coincidence found is accidental by construction. Repeating with many different shifts, called <em>time slides</em>, builds up a large sample of the background from a limited amount of data.</p>
+  <figure>
+    <svg viewBox="0 0 640 230" role="img" aria-label="Two horizontal timelines of events. On top, unshifted, one pair of events lines up inside a coincidence window. Below, with one detector's data shifted, other pairs line up by chance." style="background:#1d1030;border-radius:12px">
+      <g font-family="Montserrat,sans-serif" font-size="12" fill="#ece8f4">
+        <text x="40" y="22">Unshifted data</text>
+        <line x1="40" y1="50" x2="600" y2="50" stroke="#ffffff" stroke-opacity=".3"/>
+        <line x1="40" y1="80" x2="600" y2="80" stroke="#ffffff" stroke-opacity=".3"/>
+        <text x="8" y="54" font-size="10">H</text><text x="8" y="84" font-size="10">L</text>
+        <g fill="#b7aecb"><circle cx="120" cy="50" r="5"/><circle cx="250" cy="50" r="5"/><circle cx="470" cy="50" r="5"/>
+        <circle cx="180" cy="80" r="5"/><circle cx="395" cy="80" r="5"/><circle cx="530" cy="80" r="5"/></g>
+        <circle cx="330" cy="50" r="6" fill="#6fd3ff"/><circle cx="334" cy="80" r="6" fill="#6fd3ff"/>
+        <rect x="312" y="38" width="40" height="54" fill="none" stroke="#6fd3ff" stroke-dasharray="4 3"/>
+        <text x="332" y="108" text-anchor="middle" fill="#6fd3ff">coincidence</text>
+        <text x="40" y="142">After shifting L by a few seconds</text>
+        <line x1="40" y1="165" x2="600" y2="165" stroke="#ffffff" stroke-opacity=".3"/>
+        <line x1="40" y1="195" x2="600" y2="195" stroke="#ffffff" stroke-opacity=".3"/>
+        <g fill="#b7aecb"><circle cx="120" cy="165" r="5"/><circle cx="250" cy="165" r="5"/><circle cx="470" cy="165" r="5"/><circle cx="330" cy="165" r="5"/>
+        <circle cx="255" cy="195" r="5"/><circle cx="470" cy="195" r="5" /><circle cx="150" cy="195" r="5"/><circle cx="600" cy="195" r="0"/></g>
+        <rect x="236" y="153" width="40" height="54" fill="none" stroke="#b88cff" stroke-dasharray="4 3"/>
+        <rect x="452" y="153" width="40" height="54" fill="none" stroke="#b88cff" stroke-dasharray="4 3"/>
+        <text x="480" y="222" text-anchor="middle" fill="#b88cff">accidental</text>
+      </g>
+    </svg>
+    <figcaption>A cartoon of the time-slide idea; the dots are invented. In the real data, a true signal produces a coincidence (blue). After one stream is shifted, only chance alignments remain (purple), and counting them measures the background.</figcaption>
+  </figure>
+  <p>If the real, unshifted data contain clearly more coincidences than the slides predict, the surplus is the candidate gravitational-wave population. That comparison, not any single loud event, is what turns a burst search into a measurement.</p>
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noise and the sensitivity curve: what a detector can hear | GRA-WITTY</title>
+  <meta name="description" content="Every gravitational-wave detector is limited by noise, and its sensitivity curve is the compact way of saying how much, frequency by frequency.">
+  <!-- gw:meta slug="noise-and-the-sensitivity-curve" title="Noise and the sensitivity curve: what a detector can hear" dek="Every gravitational-wave detector is limited by noise, and its sensitivity curve is the compact way of saying how much, frequency by frequency." topic="Data analysis" date="2026-12-16" -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:200,300,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="icon" href="../Grawitty.ico" type="image/x-icon">
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../Grawitty.html">&larr; GRA-WITTY</a>
+  <nav><a class="keep" href="./index.html">All articles</a></nav>
+</header>
+<main class="post">
+  <header class="post-head">
+    <span class="meta">Data analysis &middot; 7 min read</span>
+    <h1>Noise and the sensitivity curve: what a detector can hear</h1>
+    <p class="dek">Every gravitational-wave detector is limited by noise, and its sensitivity curve is the compact way of saying how much, frequency by frequency.</p>
+  </header>
+  <p>A gravitational-wave detector does not hand you a clean signal. It hands you a stream of numbers, and almost all of what is in that stream is noise. A passing wave from two merging black holes changes the length of a 4-kilometre arm by far less than the width of a proton, so the signal sits underneath a hiss that is much larger than it is. Before anyone can say &ldquo;we saw something&rdquo;, they need a precise description of that hiss. This article is about how physicists describe it, and what the famous sensitivity curve of a detector is actually telling you.</p>
+
+  <h2>One number at a time</h2>
+  <p>Laser interferometers such as LIGO and Virgo split light into two arms and recombine it. When the arms are the same length the light interferes destructively and the output is dark; a passing wave changes the balance. The upshot is that a detector reports a single number at each moment, a time series that we can write as</p>
+  \[ s(t) = h(t) + n(t), \]
+  <p>where \(h(t)\) is the signal and \(n(t)\) is the noise. A gravitational wave has a whole set of components (it is described by a tensor), but a given detector squeezes them into one scalar through its geometry. The next article in this series is about how that squeezing works. For now, \(h\) is just &ldquo;what the detector would record from the wave&rdquo;, and it is expressed as a strain: a fractional change in length, which has no units.</p>
+  <p>In real instruments the noise is not one thing. Every component in the chain, from the mirrors to the electronics, adds its own contribution, and each is shaped by how the instrument responds at different frequencies. In principle one could model every source and subtract it. In practice most of the noise cannot be modelled that precisely, so the standard approach is statistical: describe the noise by its averages rather than by its exact values.</p>
+
+  <h2>Two assumptions that make noise manageable</h2>
+  <p>The usual working assumption is that the noise is <em>stationary</em> and <em>Gaussian</em>. Stationary means its statistical character does not drift over the stretch of data being analysed: the noise at 3 a.m. looks statistically like the noise a minute later. Gaussian means that individual values follow the familiar bell curve, centred on zero, so that large excursions are rare and get rarer very quickly.</p>
+  <p>Stationarity has a useful consequence. If you break the noise into its frequency components, different frequencies turn out to be statistically independent of each other. Each frequency has its own strength, and nothing else is needed to describe the noise. That strength, as a function of frequency, is the <strong>power spectral density</strong>, written \(S_n(f)\).</p>
+
+  <h2>The power spectral density</h2>
+  <p>Think of the noise as a mixture of many frequencies played at once, like a mixing desk with a slider for every pitch. The power spectral density says where each slider sits. A common convention, the one-sided density, is chosen so that the total noise power, meaning the average of \(n(t)^2\), is recovered by adding up the sliders over the physical frequencies from zero upward:</p>
+  \[ \langle n(t)^2 \rangle = \int_0^{\infty} S_n(f)\, df. \]
+  <p>Because strain has no units, \(S_n\) has units of 1/Hz. In practice we measure it on a finite stretch of data of length \(T\), which can only resolve frequencies in steps of \(\Delta f = 1/T\). A longer stretch gives a finer picture of the spectrum.</p>
+  <p>Here is a small detail with real consequences. A quantity that scales as a square is awkward to compare. If you make the noise twice as large in amplitude, the power spectral density goes up by a factor of four. So people usually quote the <strong>amplitude spectral density</strong>, the square root \(\sqrt{S_n(f)}\), with units of 1/&radic;Hz. Halve the noise amplitude and this number halves too.</p>
+
+  <h2>Reading a sensitivity curve</h2>
+  <p>The plot you see in papers and press material, with a bowl-shaped curve running across it, is the amplitude spectral density of a detector, plotted against frequency on logarithmic axes. Lower is better: a lower curve means a quieter detector, so fainter waves can be heard.</p>
+  <figure>
+    <svg viewBox="0 0 640 310" role="img" aria-label="Schematic sensitivity curve: noise is high at low frequency, falls to a minimum near one hundred hertz, then rises again at high frequency." style="background:#1d1030;border-radius:12px">
+<line x1="70" y1="250.0" x2="610" y2="250.0" stroke="#fff" stroke-opacity=".12"/><text x="64" y="254.0" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >10<tspan dy="-5" font-size="8">-24</tspan></text><line x1="70" y1="195.0" x2="610" y2="195.0" stroke="#fff" stroke-opacity=".12"/><text x="64" y="199.0" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >10<tspan dy="-5" font-size="8">-23</tspan></text><line x1="70" y1="140.0" x2="610" y2="140.0" stroke="#fff" stroke-opacity=".12"/><text x="64" y="144.0" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >10<tspan dy="-5" font-size="8">-22</tspan></text><line x1="70" y1="85.0" x2="610" y2="85.0" stroke="#fff" stroke-opacity=".12"/><text x="64" y="89.0" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >10<tspan dy="-5" font-size="8">-21</tspan></text><line x1="70" y1="30.0" x2="610" y2="30.0" stroke="#fff" stroke-opacity=".12"/><text x="64" y="34.0" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >10<tspan dy="-5" font-size="8">-20</tspan></text><line x1="70.0" y1="30" x2="70.0" y2="250" stroke="#fff" stroke-opacity=".12"/><text x="70.0" y="266" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" >10</text><line x1="288.0" y1="30" x2="288.0" y2="250" stroke="#fff" stroke-opacity=".12"/><text x="287.9949806539091" y="266" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" >100</text><line x1="506.0" y1="30" x2="506.0" y2="250" stroke="#fff" stroke-opacity=".12"/><text x="505.9899613078183" y="266" font-size="10" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" >1000</text><rect x="222.4" y="30" width="169.6" height="220" fill="#6fd3ff" fill-opacity=".08"/>
+<polyline fill="none" stroke="#b88cff" stroke-width="2.4" stroke-linejoin="round" points="70.0,118.7 74.5,125.5 79.0,132.2 83.5,139.0 88.0,145.8 92.5,152.5 97.0,159.1 101.5,165.6 106.0,172.0 110.5,178.0 115.0,183.6 119.5,188.7 124.0,193.0 128.5,196.5 133.0,199.2 137.5,201.3 142.0,202.8 146.5,204.0 151.0,204.9 155.5,205.6 160.0,206.3 164.5,206.9 169.0,207.5 173.5,208.0 178.0,208.5 182.5,209.0 187.0,209.5 191.5,209.9 196.0,210.3 200.5,210.8 205.0,211.2 209.5,211.5 214.0,211.9 218.5,212.2 223.0,212.5 227.5,212.7 232.0,213.0 236.5,213.1 241.0,213.2 245.5,213.3 250.0,213.4 254.5,213.3 259.0,213.2 263.5,213.1 268.0,212.9 272.5,212.6 277.0,212.3 281.5,211.9 286.0,211.5 290.5,211.0 295.0,210.4 299.5,209.8 304.0,209.2 308.5,208.5 313.0,207.7 317.5,206.9 322.0,206.1 326.5,205.2 331.0,204.3 335.5,203.4 340.0,202.5 344.5,201.5 349.0,200.5 353.5,199.5 358.0,198.5 362.5,197.4 367.0,196.4 371.5,195.3 376.0,194.3 380.5,193.2 385.0,192.1 389.5,191.0 394.0,189.9 398.5,188.8 403.0,187.7 407.5,186.6 412.0,185.5 416.5,184.3 421.0,183.2 425.5,182.1 430.0,181.0 434.5,179.9 439.0,178.7 443.5,177.6 448.0,176.5 452.5,175.3 457.0,174.2 461.5,173.1 466.0,172.0 470.5,170.8 475.0,169.7 479.5,168.6 484.0,167.4 488.5,166.3 493.0,165.2 497.5,164.0 502.0,162.9 506.5,161.8 511.0,160.6 515.5,159.5 520.0,158.3 524.5,157.2 529.0,156.1 533.5,154.9 538.0,153.8 542.5,152.7 547.0,151.5 551.5,150.4 556.0,149.3 560.5,148.1 565.0,147.0 569.5,145.9 574.0,144.7 578.5,143.6 583.0,142.5 587.5,141.3 592.0,140.2 596.5,139.1 601.0,137.9 605.5,136.8 610.0,135.6"/>
+<text x="79.02339760028059" y="46" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="start" >ground motion</text><text x="79.02339760028059" y="60" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="start" >(seismic)</text>
+<text x="283.1388384198127" y="148.73311562312398" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" >mirror and suspension</text><text x="283.1388384198127" y="161.73311562312398" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" >thermal motion</text>
+<text x="606.7904039142076" y="46" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >quantum noise</text><text x="606.7904039142076" y="60" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >(photon counting)</text>
+<text x="283.1388384198127" y="240" font-size="11" font-family="Montserrat,sans-serif" fill="#6fd3ff" text-anchor="middle" >most sensitive band</text>
+<text x="610" y="284" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="end" >frequency (Hz)</text><text x="18" y="140" font-size="11" font-family="Montserrat,sans-serif" fill="#ece8f4" text-anchor="middle" transform="rotate(-90 18 140)">amplitude spectral density (1/&#8730;Hz)</text>
+</svg>
+    <figcaption>A schematic of the typical shape of a ground-based detector&rsquo;s amplitude spectral density. The curve is drawn for illustration with invented numbers; real curves are measured and have many narrow spikes from the instrument. The shaded band marks the region where the detector is quietest.</figcaption>
+  </figure>
+  <p>The bowl has a physical explanation. At low frequencies the ground itself shakes, and the vibrations leak into the mirrors. In the middle, the thermal jiggling of the mirror coatings and their suspensions sets the floor. At high frequencies the limit is quantum: light arrives in discrete photons, and counting them introduces a statistical uncertainty, so the curve rises. For the current generation of kilometre-scale detectors, the best sensitivity is at around a hundred hertz, at a few times 10<sup>-24</sup> to 10<sup>-23</sup> in strain per root hertz (a figure from general knowledge of the instruments, not from the lectures that inspired this piece).</p>
+  <p>This is also why the frequency of a source matters so much. A signal sitting in the quiet part of the bowl is far easier to find than an equally strong one sitting on the steep walls.</p>
+
+  <h2>From a curve to a number: optimal signal-to-noise</h2>
+  <p>A curve is useful, but one usually wants a single figure of merit for a particular source: how loud is it, compared with the detector&rsquo;s noise? The answer is the <strong>signal-to-noise ratio</strong> (SNR). If the form of the signal is known exactly, the best possible SNR, achieved by the optimal filter that the matched-filtering article describes, is given by</p>
+  \[ \rho_{\mathrm{opt}}^2 = 4 \int_0^{\infty} \frac{|\tilde h(f)|^2}{S_n(f)}\, df, \]
+  <p>where \(\tilde h(f)\) is the frequency-domain version of the signal. The formula has a sensible reading. At each frequency it compares the signal&rsquo;s power with the noise power, and then adds the contributions up. A frequency at which the noise is large contributes little; a frequency at which the noise is small contributes a lot. This is the reason the shape of the sensitivity curve, and not just its lowest point, determines what a detector can see.</p>
+  <p>Two practical consequences follow. First, a signal that lingers in the detector&rsquo;s band for a long time, as the early inspiral of a binary does, collects more SNR than a brief one of the same peak strength. Second, the formula is an upper limit. It assumes we know the signal exactly. If the template we search with differs from the true waveform, the SNR we recover is lower, which is part of why accurate waveform models matter so much.</p>
+
+  <div class="callout">
+    <p><strong>What the curve does not say.</strong> The model above describes steady, bell-curve noise. Real detectors also suffer from glitches, short bursts that do not follow that statistics, and the noise level itself drifts over hours. Both effects are handled separately, and the third article in this series says more about glitches.</p>
+  </div>
+
+  <h2>Why it is worth the trouble</h2>
+  <p>It is tempting to treat the noise description as housekeeping before the &ldquo;real&rdquo; science. In fact everything downstream leans on it. The significance of a detection, the precision on a black hole&rsquo;s mass, and the range of a future detector all come from comparing a signal with \(S_n(f)\). When designers of planned observatories talk about improving sensitivity by a factor of ten, they are talking about pushing that curve down, and every factor of ten in amplitude spectral density is a factor of a hundred in power.</p>
+
+  <nav class="next"><a href="./index.html">&larr; All articles</a></nav>
+</main>
+<footer>&copy; Project GRA-WITTY</footer>
+</body>
+</html>
