@@ -1,4 +1,3 @@
-counting-the-black-holes
 when-gravitational-waves-get-lensed
 overtones-of-a-merger
 noise-and-the-sensitivity-curve
