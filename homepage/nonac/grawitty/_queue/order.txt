@@ -1,4 +1,3 @@
-overtones-of-a-merger
 noise-and-the-sensitivity-curve
 why-one-detector-cannot-say-where
 how-sure-is-a-detection
