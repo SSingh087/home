@@ -1,4 +1,3 @@
-how-sure-is-a-detection
 hunting-for-bursts
 spinning-stars-and-the-doppler-wobble
 how-well-can-we-measure-a-merger
